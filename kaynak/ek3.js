@@ -3,7 +3,7 @@ const THUG=["Male_Adult_10","Male_Adult_05","Male_Adult_14","Business_Male_04"],
 const BEG=["Ateş etme! Ne olur!","Yalvarırım vurma, çocuklarım var!","Tamam tamam! Ne istersen al!","Lütfen… bir şey yapmadım ben!","Vurma abi, gözünü seveyim!"],RUN=["İmdat! Silah var!","Kaçın! Adam silahlı!","Polis! Polis çağırın!"];
 const ang=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z),near=(p,r,f)=>d.peds.filter(o=>!o.dead&&!o.gone&&!o.car&&f(o)&&ut(o.pos,p)<r);
 const footCop=o=>o.k==="cop"&&!o.mil&&!o.stay;
-const aimedAt=(P,o,r=16,a=.16)=>{if(!P.aiming||!P.wp||P.car)return!1;let D=ut(P.pos,o.pos);if(D>r||D<.3)return!1;let q=ang(P.pos,o.pos)-K0.yaw;return Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))<a+.5/D};
+const aimedAt=(P,o,r=16,a=.16)=>{if(!P.aiming||!P.wp||P.car)return!1;let D=ut(P.pos,o.pos);if(D>r||D<.3)return!1;let q=ang(P.pos,o.pos)-K0.yaw;return Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))<a+.5/D&&Gi(P.eye(),o.eye())};
 // --- korku tepkileri ---
 EK.fear=(e,t)=>{if(e.k!=="civ"||e.hostage||e.res||e.stay)return e.say(Lt(BEG));let r=Math.random();if(r<.3){e.fled=d.t+9;e.st="flee";e.from=t.pos.clone();e.a.pose=null;e.say(Lt(RUN))}else{r<.8&&(e.cow=1,e.crouch=!0);e.bgT=d.t+2.6;e.say(Lt(BEG))}};
 // --- teslim olma ---
@@ -28,8 +28,8 @@ const giveUp=(m,line)=>{m.surr=1;m.k="npc";m.st="stay";m.foe=null;m.aiming=!1;m.
 // --- çete mahalleleri ---
 const TURF=ft.map(c=>{let I=Math.max(1,c.nx-1),J=Math.max(1,c.nz-1),far=(i,j)=>Math.hypot(c.x+i*tt+1224,c.z+j*tt+546);if(far(I,J)<330)[I,J]=[[1,1],[I,1],[1,J],[I,J]].sort((a,b)=>far(...b)-far(...a))[0];let I2=I>1?I-1:Math.min(Math.max(1,c.nx-1),I+1),spots=[];for(let a of[...new Set([I,I2])])for(let[ox,oz]of[[6.9,6.9],[-6.9,6.9],[6.9,-6.9],[-6.9,-6.9]])spots.push({x:c.x+a*tt+ox,z:c.z+J*tt+oz});return{c,n:c.n.split(" —")[0],x:c.x+(I+I2)/2*tt,z:c.z+J*tt,spots,men:[],cool:0,hot:0,in:0,aim:0}});
 const loiter=(s,dt)=>{s.sp=0;s.anim&&s.a.play(s.anim)};
-const spawnTurf=T=>{for(let k=0;k<7;k++){let sp=T.spots[k%T.spots.length],q={x:sp.x+t0(-1.3,1.3),z:sp.z+t0(-1.3,1.3)};if(h2({...q},.4,Mt(q.x,q.z),1.7))continue;let m=new Ue(Lt(THUG),q.x,q.z,{k:"npc",hp:85,acc:.3,see:40});m.keep=!0;m.name="Sokak serserisi";m.label="serseriyi";m.give(Lt([1,1,1,2]),240);m.a.hold=null;m.anim=Lt(IDLE);m.h=ang(q,sp)+t0(-.6,.6);m.task=loiter;m.tf=T;T.men.push(m)}};
-const provoke=(T,by,line)=>{if(T.hot)return;T.hot=1;let first=1;for(let m of T.men){if(m.dead||m.gone||m.surr)continue;m.k="gang";m.st="fight";m.foe=by;m.task=null;m.anim=null;m.equip(m.wp);first&&(first=0,m.say(line||"Mahallemizde silah mı sıkıyorsun lan?!"))}by===d.player&&d.note("Serseriler sana düşman oldu");J0.bad()};
+const spawnTurf=T=>{for(let k=0;k<7;k++){let sp=T.spots[k%T.spots.length],q={x:sp.x+t0(-1.3,1.3),z:sp.z+t0(-1.3,1.3)};if(h2({...q},.4,Mt(q.x,q.z),1.7))continue;let m=new Ue(Lt(THUG),q.x,q.z,{k:"npc",hp:85,acc:.3});m.keep=!0;m.name="Sokak serserisi";m.label="serseriyi";m.give(Lt([1,1,1,2]),240);m.a.hold=null;m.anim=Lt(IDLE);m.h=ang(q,sp)+t0(-.6,.6);m.task=loiter;m.tf=T;T.men.push(m)}};
+const provoke=(T,by,line)=>{if(T.hot)return;T.hot=1;let first=1;for(let m of T.men){if(m.dead||m.gone||m.surr)continue;m.k="gang";m.st="fight";m.foe=by;m.task=null;m.anim=null;m.equip(m.wp);m.see=0;m.bt=t0(.3,.9);m.acc=Math.max(m.acc||0,.45);first&&(first=0,m.say(line||"Mahallemizde silah mı sıkıyorsun lan?!"))}by===d.player&&d.note("Serseriler sana düşman oldu");J0.bad()};
 const clearTurf=(T,cool)=>{for(let m of T.men){m.keep=!1;m.dead||m.gone||m.remove()}T.men=[];T.hot=0;T.aim=0;T.cool=d.t+cool};
 // --- kapkaç olayı ---
 let mug=null,mugT=45;
@@ -83,7 +83,7 @@ const T2=EK.tick;EK.tick=dt=>{T2(dt);if(!d.on||!d.player)return;let P=d.player,p
 };
 const M3=EK.mm;EK.mm=(s,r)=>{M3(s,r);for(let T of TURF)if(!T.hot)for(let m of T.men)m.dead||m.gone||s(m.pos,r("#b5651d",4));mug&&mug.ph>0&&!mug.m.dead&&s(mug.m.pos,r("#ff7a1a",6),1)};
 const B3=EK.big;EK.big=$=>{B3($);for(let T of TURF)$(T,"#b5651d",6)};
-EK._g={TURF,get mug(){return mug},startMug,provoke,callCops,giveUp,engage,set mugT(v){mugT=v}};
+EK._g={RES:()=>RES,TURF,get mug(){return mug},startMug,provoke,callCops,giveUp,engage,set mugT(v){mugT=v}};
 
 // --- ev halkı: evin içinde yaşayan, hırsıza gerçekçi tepki veren ev sahibi ---
 const CH=[2,0,1,3],WALK=o=>o.a.f?"f_walk_neutral":"m_walk_neutral",RUNA=o=>o.a.f?"f_run_neutral":"m_run_neutral";
@@ -115,7 +115,7 @@ const homeTick=(o,dt)=>{let H=o.hm,P=d.player,b=H.b;if(o.dead)return;
   return}
  H.v=0;o.sp=0;
  if(H.hide){o.anim=null;o.a.pose=null;o.crouch=!0;
-  if(H.call>0&&(H.call-=dt)<=0){o.say("Alo polis mi? Evimde hırsız var!");if(ins){f2("Haneye tecavüz",2,o.pos,"Ev sahibi ihbarı");d.note("Ev sahibi polisi aradı")}}
+  if(H.call>0&&(H.call-=dt)<=0){o.say("Alo polis mi? Evimde hırsız var!");if(ins&&!H.noPhone){f2("Haneye tecavüz",2,o.pos,"Ev sahibi ihbarı");d.note("Ev sahibi polisi aradı")}}
   if(ins&&ut(o.pos,P.pos)<2.3){H.hide=0;handsUp(o);o.cow=1;o.bgT=d.t+2.2}
   return}
  let q=H.cur;o.crouch=!1;o.h+=w0(Ve(o.h,q.h),-dt*5,dt*5);o.a.pose=q.a==="is"?"work":null;

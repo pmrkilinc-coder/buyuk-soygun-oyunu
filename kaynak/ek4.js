@@ -30,9 +30,9 @@ d.voice=localStorage.bs_v===void 0?1:+localStorage.bs_v;
 const SS=window.speechSynthesis;let VV=null,lastS=0;
 const loadV=()=>{try{VV=SS.getVoices().filter(v=>/^tr/i.test(v.lang))}catch(e){VV=[]}};
 if(SS){loadV();try{SS.addEventListener("voiceschanged",loadV)}catch(e){}}
-EK.say=(p,t)=>{if(!d.voice||!SS||!d.on||!t||Fe)return;let now=performance.now(),D=p.pos&&d.player&&p!==d.player?dP(p):0;if(D>24||now-lastS<650)return;
+EK.say=(p,t)=>{if(!d.voice||!SS||!d.on||!t||Fe)return;let now=performance.now(),D=p.pos&&d.player&&p!==d.player?dP(p):0;if(D>24||now-lastS<650)return;if(!VV||!VV.length){loadV();if(!VV.length)return}
  try{if(SS.speaking||SS.pending){if(D>7)return;SS.cancel()}let u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g," ").replace(/[^\p{L}\p{N}\s.,!?'’:-]/gu," "));u.lang="tr-TR";
-  p.vp??=Math.random();let f=!!p.a?.f;if(VV&&VV.length)u.voice=VV[Math.floor(p.vp*VV.length)%VV.length];u.pitch=f?1.25+p.vp*.5:.55+p.vp*.5;u.rate=1.02+p.vp*.2;u.volume=w0(1.05-D/24,.15,1);SS.speak(u);lastS=now}catch(e){}};
+  p.vp??=Math.random();let f=!!p.a?.f,pk=VV.find(x=>f?/emel|yelda|seda|filiz|female|kad/i.test(x.name):/ahmet|cem|tolga|erkek|(^|[^e])male/i.test(x.name))||VV[0];u.voice=pk;u.pitch=f?1.05+p.vp*.18:.82+p.vp*.2;u.rate=.98+p.vp*.1;u.volume=w0(1.05-D/24,.15,1);SS.speak(u);lastS=now}catch(e){}};
 const LINE={vp:.45,a:{}},tell=(n,t,s=3.2)=>{d.sub&&d.sub(n,t,s);EK.say(LINE,t)};
 const CH=["Bugün hava ne güzel.","Kiralar yine uçmuş, duydun mu?","Akşam maç var, kaçırma.","Otobüs yine gecikti.","Şu trafiğe bak ya.","Alo? Evet, yoldayım, geliyorum.","Bir çay içsek mi?","Geçen gün burada soygun olmuş diyorlar.","Dikkat et, buralar tekin değil.","Ekmek on lira olmuş, inanılır gibi değil.","Hafta sonu denize gidelim.","Polisler yine her yerde.","Kolay gelsin.","Pardon, geçebilir miyim?"];
 // ===== telefon =====
@@ -65,7 +65,7 @@ const cover=dt=>{let P=d.player;if((cvT-=dt)<0){cvT=.2;let c=0;if(P.crouch&&!P.c
   if(c&&!P.cvr&&d.t-cvN>25){cvN=d.t;d.note("Siperdesin: aldığın hasar azalır")}P.cvr=c;
   for(let o of d.peds){if(o.k!=="gang"||o.car||o.dead)continue;if(o.st!=="fight"){if(o.cvr){o.cvr=0;o.crouch=!1}continue}o.cvC=(o.cvC??t0(1,4))-.2;if(o.cvC<0){if(o.cvr){o.cvr=0;o.crouch=!1;o.cvC=t0(2.5,5)}else if(o.hp<o.mh*.85||Math.random()<.4){o.cvr=1;o.crouch=!0;o.cvC=t0(1,2.2)}else o.cvC=t0(1,3)}}}};
 // ===== araçta bacak =====
-EK.legs=p=>{let c=p.car,h=!!(c&&!c.T.bike&&!c.T.fly&&c.T.sh!=="tank");if(p.lh===h)return;p.lh=h;for(let n of["L_Thigh","R_Thigh"]){let b=p.a.b?.[Ze[n]];b&&b.scale.setScalar(h?.001:1)}};
+EK.legs=(p,f)=>{let c=p.car,h=!f&&!!(c&&!c.T.bike&&!c.T.fly&&c.T.sh!=="tank");if(p.lh===h)return;p.lh=h;for(let n of["L_Thigh","R_Thigh"]){let b=p.a.b?.[Ze[n]];b&&b.scale.setScalar(h?.001:1)}};
 // ===== koğuş =====
 const JY=700;let JX=0,JZ=0,JG=null,jdoor=null,jds=null,jhole=null;
 const jbuild=()=>{if(JG)return;let best=null;for(let x=-1900;x<=1500&&!best;x+=60)for(let z=-1100;z<=1000;z+=60)if([[0,0],[40,0],[-40,0],[0,40],[0,-40]].every(([a,b])=>c2(x+a,z+b)<-3)){best=[x,z];break}
@@ -155,6 +155,6 @@ const T6=EK.tick;EK.tick=dt=>{T6(dt);if(!d.on||!d.player)return;let P=d.player;
  if((chT-=dt)<0){chT=t0(7,13);if(!d.wanted&&!P.car){let c=d.peds.filter(o=>o.k==="civ"&&!o.car&&!o.dead&&!o.cow&&!o.fled&&(o.st==="walk"||o.st==="idle")&&ut(o.pos,P.pos)<8);c.length&&Lt(c).say(Lt(CH))}}
  for(let T of G.TURF){if(T.raid){T.rt+=dt;if(T.rt>55||!T.men.some(m=>!m.dead&&!m.gone)){for(let m of T.men)m.keep=!1;T.men=[];T.raid=0;T.hot=0;T.cool=d.t+200}}}
  if((rdT-=dt)<0){rdT=t0(120,220);if(!d.wanted&&!d.mis){let T=G.TURF.find(t=>!t.hot&&!t.raid&&t.men.length>2&&ut(t,P.pos)<75);T&&EK.raid(T)}}};
-EK.tb=()=>d.jail?[]:[["Eğil","tap","KeyC","g"],["Tel","tap","KeyY","f"]];
+EK.tb=()=>d.jail?[]:[[d.player.crouch?"Kalk":"Eğil","tap","KeyC","g"],["Tel","tap","KeyY","f"]];
 EK._j={get J(){return d.jail},jbuild,get JX(){return JX},get JZ(){return JZ},JY,release,escape,talk};
 })();
