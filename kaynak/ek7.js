@@ -93,6 +93,24 @@ const askTick=dt=>{let P=d.player;if(d.touch&&hintT>0&&(hintT-=dt)<=0)d.note("Ek
  document.body.appendChild(rot);rot.querySelector("button").onclick=()=>{skip=1;chk()};
  const chk=()=>{let on=!skip&&(d.touch||matchMedia("(pointer:coarse)").matches)&&innerHeight>innerWidth*1.1;rot.style.display=on?"flex":"none";on&&d.on&&screen.orientation?.lock?.("landscape")?.catch?.(()=>{})};
  addEventListener("resize",chk);addEventListener("orientationchange",()=>setTimeout(chk,200));setTimeout(chk,500);EK.rotChk=chk}
-const T10=EK.tick;EK.tick=dt=>{T10(dt);if(!d.on||!d.player||d.jail)return;raidTick(dt);roamTick(dt);bgTick(dt);askTick(dt)};
+// ===== ortağın kendi iradesi, ortağa ateş, siper; polisin zıplaması =====
+const B0=EK.bust;EK.bust=()=>{let was=!!d.jail,r=B0();if(r&&!was&&d.jail){let m=d.mate,J=d.jail,P=d.player;if(m&&!m.dead&&!m.car&&ut(m.pos,P.pos)<60){RD.cur=null;RD.on=0;m.crouch=!1;m.cvr=0;
+   if(Math.random()<.5){m.mw="join";m.task=s=>{s.sp=0;s.a.pose="up";s.aiming=!1};s4(1.3,()=>m.say("Ben de teslimim. Abimi yalnız bırakmam."))}
+   else{m.mw="run";let q=bl(m.pos.x,m.pos.z,70,130),g=q?{x:q[2],z:q[4]}:{x:m.pos.x+90,z:m.pos.z},c={};m.task=(s,dt)=>walk(s,c,g,dt,6.6);s4(.5,()=>m.say("Ben yokum abi! Dışarıda görüşürüz!"));
+    let cp=d.peds.filter(o=>o.k==="cop"&&!o.dead&&!o.car&&o!==J.cop).sort((a,b)=>ut(a.pos,m.pos)-ut(b.pos,m.pos))[0];if(cp){cp.name||="Polis";s4(1.4,()=>cp.dead||cp.say("Öbürü kaçıyor! Dur, ateş ederim!"));J.mc=cp;J.mcT=4}}}}return r};
+const mateTick=dt=>{let m=d.mate,P=d.player,J=d.jail;if(!m||m.dead)return;
+ if(J){if(J.mc&&m.mw==="run"&&(J.mcT-=dt)>0&&!J.mc.dead&&(J.mcB=(J.mcB||1.2)-dt)<0){J.mcB=.7;let c=J.mc,dr=m.eye().sub(c.eye()).normalize();c.cd=0;c.equip(c.jw||1);c.a.pose="aim";c.a.dir.copy(dr);c.fire(dr.add(l0(t0(-.09,.09),t0(-.04,.04),t0(-.09,.09))).normalize(),c.eye())}
+  if(J.ph>=3&&m.mw==="join"){let j=EK._j;m.pos.set(j.JX+2.6,j.JY,j.JZ-1.7);m.vy=0;m.task=s=>{s.sp=0;s.a.pose=null;s.h=-2.2}}return}
+ if(m.mw){let w=m.mw;m.mw=null;m.task=null;m.a.pose=null;m.aiming=!1;s4(1.6,()=>m.dead||m.say(w==="join"?"Beraber yattık, beraber çıktık abi.":"Ben sıvışmıştım abi, kusura bakma. Kapıda bekliyordum."))}
+ if((m.gT=(m.gT||0)-dt)<0){m.gT=2;let best=0,bs=0;for(let k of Object.keys(P.guns).map(Number)){let W=Xi[k];if(!k||!W||W.thr||W.melee||k>=7&&k<=9)continue;if(!m.guns[k]){let w=m.wp;m.give(k,300);m.equip(w);m.newG=1}else if(m.guns[k].r<60)m.guns[k].r=300}
+  for(let k of Object.keys(m.guns).map(Number)){let W=Xi[k];if(!k||!W||W.thr||W.melee||k>=7&&k<=9)continue;let sc=W.dmg*(W.pel||1)/W.rate*(W.auto?1.3:1);sc>bs&&(bs=sc,best=k)}
+  if(best&&m.wp!==best&&!m.task&&!(m.rl>0)){m.equip(best);if(m.newG&&!m.car){m.say(`${Xi[best].n} bende abi!`);d.note(`Ortağın artık ${Xi[best].n} kullanıyor`)}m.newG=0}}
+ let hot=d.wanted>1&&!d.surr&&!m.car&&!m.task;
+ if(hot&&(m.ckT=(m.ckT||0)-dt)<0){m.ckT=.45;m.thr=0;for(let c of d.peds){if(c.k!=="cop"||c.dead||c.car)continue;let D=ut(c.pos,m.pos);if(D>42)continue;m.thr++;if(D<ut(c.pos,P.pos)*.8||c.mh%3<1){c.mB=(c.mB??t0(.5,1.5))-.45;if(c.mB<0&&Gi(c.eye(),m.eye())){c.mB=t0(.9,1.8);let dr=m.eye().sub(c.eye()).normalize(),a=.07;c.cd=0;c.fire(dr.add(l0(t0(-a,a),t0(-a,a)*.6,t0(-a,a))).normalize(),c.eye())}}}}
+ if(hot&&m.thr>0){m.cvC=(m.cvC??1.5)-dt;if(m.cvC<0){m.cvr=m.cvr?0:1;m.crouch=!!m.cvr;m.cvC=m.cvr?t0(1.8,3):t0(1.3,2.2);m.cvr&&Math.random()<.25&&m.say(Lt(["Siper al abi!","Başını eğ!","Sıkıştık, dikkat!"]))}}
+ else if(m.cvr){m.cvr=0;m.crouch=!1}};
+let jpT=0;const jumpTick=dt=>{if(!d.wanted||(jpT-=dt)>0)return;jpT=.35;let P=d.player;for(let c of d.peds){if(c.k!=="cop"||c.dead||c.car||c.task||!c.gr)continue;let mv=Math.hypot(c.pos.x-(c.jx||0),c.pos.z-(c.jz||0));c.jx=c.pos.x;c.jz=c.pos.z;
+  let D=ut(c.pos,P.pos);if(D<4||D>70||c.aiming&&c.can){c.jn=0;continue}if(mv<.3||P.pos.y-c.pos.y>.7&&D<9){if((c.jn=(c.jn||0)+1)>=2){c.jn=0;let a=ang(c.pos,P.pos);c.vy=6.8;c.jmp=!0;c.gr=!1;c.kx=Math.sin(a)*3.2;c.kz=Math.cos(a)*3.2}}else c.jn=0}};
+const T10=EK.tick;EK.tick=dt=>{T10(dt);if(!d.on||!d.player)return;mateTick(dt);if(d.jail)return;jumpTick(dt);raidTick(dt);roamTick(dt);bgTick(dt);askTick(dt)};
 EK._z={get askT(){return askT},set askC(v){askC=v},RD,get RO(){return RO},get BG(){return BG},bgStart,mkThug,houses,set bgT(v){bgT=v},set roT(v){roT=v}};
 })();

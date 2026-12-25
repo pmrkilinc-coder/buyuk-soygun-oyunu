@@ -9,7 +9,7 @@ EK.fear=(e,t)=>{if(e.k!=="civ"||e.hostage||e.res||e.stay)return e.say(Lt(BEG));l
 // --- teslim olma ---
 let copN=0,hint=0;
 EK.canSurr=()=>!!d.wanted&&!d.over&&!d.player.car&&!d.player.dead&&copN>0;
-EK.surr=()=>{let P=d.player;if(d.surr){d.surr=0;P.a.pose=null;P.busy=0;return d.note("Teslim olmaktan vazgeçtin")}if(!d.wanted)return;if(P.car)return d.note("Teslim olmak için araçtan in");if(!copN)return d.note("Yakında polis yok");d.surr=1;P.aiming=!1;P.crouch=!1;J0.ui();d.note("Ellerini kaldırdın. Polis ateş etmeyecek, yaklaşınca tutuklanacaksın")};
+EK.surr=()=>{let P=d.player;if(d.surr){d.surr=0;P.a.pose=null;P.busy=0;return d.note("Teslim olmaktan vazgeçtin")}if(!d.wanted)return;if(P.car)return d.note("Teslim olmak için araçtan in");if(!copN)return d.note("Yakında polis yok");d.surr=1;P.aiming=!1;P.crouch=!1;J0.ui();d.note("Ellerini kaldırdın. Polis ateş etmeyecek; ellerin havada yavaşça yürüyebilirsin")};
 // --- tutuklama ve polis müdahalesi ---
 const arrest=tg=>{if(tg.busted>1)return;tg.busted=2;tg.surr=1;let P=d.player,D=ut(P.pos,tg.pos);D<90&&d.note(`Polis ${tg.label||"şüpheliyi"} tutukladı`);if(tg.byP&&D<40){cn(750);d.note("Yakalanmasına yardım ettin: ₺750 ödül")}s4(2.6,()=>{tg.gone||tg.remove()})};
 const engage=tg=>(c,dt)=>{if(!tg||tg.dead||tg.gone||tg.busted>1||c.dead){c.task=null;c.a.pose=null;c.aiming=!1;return}
@@ -55,7 +55,7 @@ let q3=0,q5=0;
 const T2=EK.tick;EK.tick=dt=>{T2(dt);if(!d.on||!d.player)return;let P=d.player,pos=P.car?P.car.pos:P.pos;
  // teslim
  if(d.over){if(d.over==="TUTUKLANDIN"&&d.surr)d.surrD=1}else if(d.surrD&&!d.surr)d.surrD=0;
- if(d.surr){if(d.over)d.over==="TUTUKLANDIN"||(d.surr=0);else if(P.car||!d.wanted||P.dead){d.surr=0;P.a.pose=null}else{P.busy=Math.max(P.busy||0,.15);P.a.pose="up";P.aiming=!1;P.sp=0}}
+ if(d.surr){if(d.over)d.over==="TUTUKLANDIN"||(d.surr=0);else if(P.car||!d.wanted||P.dead){d.surr=0;P.a.pose=null}else{P.a.pose="up";P.aiming=!1;P.cd=.3;P.crouch=!1;P.sp=Math.min(P.sp,1.7);it.l=0}}
  if(!d.over&&d.surrD&&d.surr)d.surr=0;
  q3-=dt;if(q3<0){q3=.3;copN=d.wanted?near(P.pos,38,o=>o.k==="cop").length:0;
   if(EK.canSurr()&&!d.surr&&!d.touch&&d.t>hint){hint=d.t+40;d.note("G: ellerini kaldır ve teslim ol (ceza azalır, silahların kalır)")}
