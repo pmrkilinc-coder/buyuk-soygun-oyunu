@@ -13,6 +13,8 @@ GitHub Pages ile yayınlamak için: depo ayarları > Pages > Source: `main` dal�
 - `index.html`: oyunun kendisi (motor, modeller ve kod tek dosyada, yaklaşık 16 MB).
 - `kaynak/ek.js`: galeri, taksi işi, sokak yarışları, gizli paketler, gardırop ve kariyer ekranını ekleyen modülün okunabilir kaynağı. `index.html` içine gömülüdür; bu kopya yalnızca başvuru içindir.
 - `kaynak/ek2.js`: yan görevler, görev tekrar deneme, kasa matkabı, kayıt aktarma ekranı ve görüntü efektlerinin okunabilir kaynağı. O da `index.html` içine gömülüdür.
+- `kaynak/ek3.js`: çete mahalleleri, kapkaç olayları, polisin başkalarına müdahalesi, teslim olma, korku tepkileri, ev halkı ve düşüş/darbe hareketlerinin okunabilir kaynağı.
+- `kaynak/patch.py`: özgün oyun paketine uygulanan değişikliklerin listesi (başvuru içindir).
 - `.nojekyll`: GitHub Pages'in dosyayı işlemeden sunması için.
 
 ## Kayıt
