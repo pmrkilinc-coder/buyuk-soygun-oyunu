@@ -83,7 +83,7 @@ const T2=EK.tick;EK.tick=dt=>{T2(dt);if(!d.on||!d.player)return;let P=d.player,p
 };
 const M3=EK.mm;EK.mm=(s,r)=>{M3(s,r);for(let T of TURF)if(!T.hot)for(let m of T.men)m.dead||m.gone||s(m.pos,r("#b5651d",4));mug&&mug.ph>0&&!mug.m.dead&&s(mug.m.pos,r("#ff7a1a",6),1)};
 const B3=EK.big;EK.big=$=>{B3($);for(let T of TURF)$(T,"#b5651d",6)};
-EK._g={TURF,get mug(){return mug},startMug,provoke,callCops,set mugT(v){mugT=v}};
+EK._g={TURF,get mug(){return mug},startMug,provoke,callCops,giveUp,engage,set mugT(v){mugT=v}};
 
 // --- ev halkı: evin içinde yaşayan, hırsıza gerçekçi tepki veren ev sahibi ---
 const CH=[2,0,1,3],WALK=o=>o.a.f?"f_walk_neutral":"m_walk_neutral",RUNA=o=>o.a.f?"f_run_neutral":"m_run_neutral";
