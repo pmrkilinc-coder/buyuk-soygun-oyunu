@@ -75,7 +75,7 @@ EK.threat=()=>{let P=d.player;if(P.busy>0||!EK.canThreat())return;P.busy=1;P.a.p
    else if(r<.62){o.st="idle";o.a.pose="up";o.cow=5;o.crouch=!0;Vf(o.pos,Math.round(t0(60,420)));o.say(Lt(["Al, al hepsini! Vurma!","Tamam tamam, cüzdanım burada!","Ne olur yapma, çocuklarım var!"]))}
    else if(r<.88)o.scare(P.pos);else{o.foe=P;o.st="fight";o.say("Sen kime posta koyuyorsun lan!")}}
   n&&Xe("Silahla tehdit ve gasp",P.pos,1)})};
-const T0b=EK.tb;EK.tb=()=>[...T0b(),...(EK.canThreat()?[["Tehdit","tap","KeyV","h"]]:[])];
+const T0b=EK.tb;EK.tb=()=>[...T0b(),...(EK.canThreat()?[["Tehdit","tap","KeyV","f"]]:[])];
 addEventListener("keydown",e=>{e.code==="KeyV"&&d.on&&!Fe&&!e.repeat&&!d.popOn&&EK.threat()});
 // ===== kılıftaki silah =====
 const v3=l0(),holster=p=>{let on=!p.car&&!p.dead&&p.a.m?.visible!==!1,side=Object.keys(p.guns).find(k=>+k===1),long=Object.keys(p.guns).map(Number).filter(k=>k>1&&Xi[k]&&!Xi[k].thr&&!Xi[k].melee).pop();

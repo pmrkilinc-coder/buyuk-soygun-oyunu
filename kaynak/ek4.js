@@ -155,6 +155,6 @@ const T6=EK.tick;EK.tick=dt=>{T6(dt);if(!d.on||!d.player)return;let P=d.player;
  if((chT-=dt)<0){chT=t0(7,13);if(!d.wanted&&!P.car){let c=d.peds.filter(o=>o.k==="civ"&&!o.car&&!o.dead&&!o.cow&&!o.fled&&(o.st==="walk"||o.st==="idle")&&ut(o.pos,P.pos)<8);c.length&&Lt(c).say(Lt(CH))}}
  for(let T of G.TURF){if(T.raid){T.rt+=dt;if(T.rt>55||!T.men.some(m=>!m.dead&&!m.gone)){for(let m of T.men)m.keep=!1;T.men=[];T.raid=0;T.hot=0;T.cool=d.t+200}}}
  if((rdT-=dt)<0){rdT=t0(120,220);if(!d.wanted&&!d.mis){let T=G.TURF.find(t=>!t.hot&&!t.raid&&t.men.length>2&&ut(t,P.pos)<75);T&&EK.raid(T)}}};
-EK.tb=()=>d.jail?[]:[[d.player.crouch?"Kalk":"Eğil","tap","KeyC","g"],["Tel","tap","KeyY","f"]];
+EK.tb=()=>[];
 EK._j={get J(){return d.jail},jbuild,get JX(){return JX},get JZ(){return JZ},JY,release,escape,talk};
 })();
