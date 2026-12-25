@@ -57,7 +57,7 @@ const T2=EK.tick;EK.tick=dt=>{T2(dt);if(!d.on||!d.player)return;let P=d.player,p
  if(d.over){if(d.over==="TUTUKLANDIN"&&d.surr)d.surrD=1}else if(d.surrD&&!d.surr)d.surrD=0;
  if(d.surr){if(d.over)d.over==="TUTUKLANDIN"||(d.surr=0);else if(P.car||!d.wanted||P.dead){d.surr=0;P.a.pose=null}else{P.a.pose="up";P.aiming=!1;P.cd=.3;P.crouch=!1;P.sp=Math.min(P.sp,1.7);it.l=0}}
  if(!d.over&&d.surrD&&d.surr)d.surr=0;
- q3-=dt;if(q3<0){q3=.3;copN=d.wanted?near(P.pos,38,o=>o.k==="cop").length:0;
+ q3-=dt;if(q3<0){q3=.3;copN=d.wanted?d.peds.filter(o=>o.k==="cop"&&!o.dead&&ut(o.car?o.car.pos:o.pos,P.pos)<48).length:0;
   if(EK.canSurr()&&!d.surr&&!d.touch&&d.t>hint){hint=d.t+40;d.note("G: ellerini kaldır ve teslim ol (ceza azalır, silahların kalır)")}
   // silah görünce paniğe kapılan halk
   if(d.armed&&!P.car)for(let o of d.peds)o.k==="civ"&&!o.car&&!o.dead&&!o.stay&&!o.res&&(o.st==="walk"||o.st==="idle")&&ut(o.pos,P.pos)<11&&Math.random()<.3&&(o.anim=null,o.scare(P.pos),Math.random()<.4&&o.say(Lt(RUN)));
@@ -83,7 +83,7 @@ const T2=EK.tick;EK.tick=dt=>{T2(dt);if(!d.on||!d.player)return;let P=d.player,p
 };
 const M3=EK.mm;EK.mm=(s,r)=>{M3(s,r);for(let T of TURF)if(!T.hot)for(let m of T.men)m.dead||m.gone||s(m.pos,r("#b5651d",4));mug&&mug.ph>0&&!mug.m.dead&&s(mug.m.pos,r("#ff7a1a",6),1)};
 const B3=EK.big;EK.big=$=>{B3($);for(let T of TURF)$(T,"#b5651d",6)};
-EK._g={RES:()=>RES,TURF,get mug(){return mug},startMug,provoke,callCops,giveUp,engage,set mugT(v){mugT=v}};
+EK._g={goTo:(...a)=>goTo(...a),RES:()=>RES,TURF,get mug(){return mug},startMug,provoke,callCops,giveUp,engage,set mugT(v){mugT=v}};
 
 // --- ev halkı: evin içinde yaşayan, hırsıza gerçekçi tepki veren ev sahibi ---
 const CH=[2,0,1,3],WALK=o=>o.a.f?"f_walk_neutral":"m_walk_neutral",RUNA=o=>o.a.f?"f_run_neutral":"m_run_neutral";
@@ -115,7 +115,7 @@ const homeTick=(o,dt)=>{let H=o.hm,P=d.player,b=H.b;if(o.dead)return;
   return}
  H.v=0;o.sp=0;
  if(H.hide){o.anim=null;o.a.pose=null;o.crouch=!0;
-  if(H.call>0&&(H.call-=dt)<=0){o.say("Alo polis mi? Evimde hırsız var!");if(ins&&!H.noPhone){f2("Haneye tecavüz",2,o.pos,"Ev sahibi ihbarı");d.note("Ev sahibi polisi aradı")}}
+  if(H.call>0&&(H.call-=dt)<=0){o.say("Alo polis mi? Evimde hırsız var!");if(ins&&!H.noPhone){f2("Haneye tecavüz",2,o.pos,"Ev sahibi ihbarı");d.note("Evde saklanan biri polisi aradı!")}}
   if(ins&&ut(o.pos,P.pos)<2.3){H.hide=0;handsUp(o);o.cow=1;o.bgT=d.t+2.2}
   return}
  let q=H.cur;o.crouch=!1;o.h+=w0(Ve(o.h,q.h),-dt*5,dt*5);o.a.pose=q.a==="is"?"work":null;

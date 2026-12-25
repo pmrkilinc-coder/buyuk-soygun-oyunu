@@ -78,12 +78,12 @@ EK.threat=()=>{let P=d.player;if(P.busy>0||!EK.canThreat())return;P.busy=1;P.a.p
 const T0b=EK.tb;EK.tb=()=>[...T0b(),...(EK.canThreat()?[["Tehdit","tap","KeyV","f"]]:[])];
 addEventListener("keydown",e=>{e.code==="KeyV"&&d.on&&!Fe&&!e.repeat&&!d.popOn&&EK.threat()});
 // ===== kılıftaki silah =====
-const v3=l0(),holster=p=>{let on=!p.car&&!p.dead&&p.a.m?.visible!==!1,side=Object.keys(p.guns).find(k=>+k===1),long=Object.keys(p.guns).map(Number).filter(k=>k>1&&Xi[k]&&!Xi[k].thr&&!Xi[k].melee).pop();
+const v3=l0(),holster=p=>{let on=!p.car&&!p.dead&&p.a.m?.visible!==!1,side=p.guns[1]?1:p.guns[11]?11:void 0;let LG=[7,9,10,8,5,4,12,3,2].filter(k=>p.guns[k]&&k!==p.wp),long=LG[0],long2=LG[1];
  const slot=(key,id,bone,ox,oy,oz,rx,ry,rz)=>{let cur=p[key];if(!on||id===void 0||+id===p.wp){cur&&(cur.visible=!1);return}if(!cur||cur.userData.id!==+id){cur&&p.a.root.remove(cur);cur=p[key]=l3(+id);if(!cur)return;cur.userData.id=+id;p.a.root.add(cur)}cur.visible=!0;let b=p.a.b?.[Ze[bone]];if(!b)return;b.getWorldPosition(v3);p.a.root.worldToLocal(v3);cur.position.set(v3.x+ox,v3.y+oy,v3.z+oz);cur.rotation.set(rx,ry,rz)};
- slot("h1",side,"Pelvis",-.2,-.02,.02,1.45,0,0);slot("h2",long,"Spine2",.02,.05,-.17,-1.2,0,.5)};
+ slot("h1",side,"Pelvis",-.2,-.02,.02,1.45,0,0);slot("h2",long,"Spine2",.02,.05,-.17,-1.2,0,.5);slot("h3",long2,"Spine2",-.02,.05,-.2,-1.2,0,-.5)};
 // ===== aileler + kim o =====
 const FEM=()=>n4.filter(n=>/Female/.test(n)),MAL=()=>n4.filter(n=>/Male/.test(n)&&!/Female/.test(n));let kimT=0;
-const famTick=dt=>{let P=d.player;for(let o of G.RES()){let b=o.b;if(!b||o.fam||!o.hm||o.kid||o.sp2)continue;o.fam=1;let r=r2(b.seed+7),add=(md,sc)=>{let h=o.hm,s=h.sp?.[1+Math.floor(r()*Math.max(1,(h.sp?.length||2)-1))]||o.pos,m=new Ue(md,s.x,s.z,{k:"civ",hp:45,st:"idle",y:o.pos.y});m.keep=!0;m.b=b;m.stay=1;m.res=1;m.sp2=1;m.anim=m.a.f?"f_idle_neutral_01":"m_idle_neutral_01";sc&&(m.a.root.scale.setScalar(sc),m.kid=1,m.name="Çocuk");b.pop.push(m);return m};
+const famTick=dt=>{let P=d.player;for(let o of G.RES()){let b=o.b;if(!b||o.fam||!o.hm||o.kid||o.sp2)continue;o.fam=1;let r=r2(b.seed+7),add=(md,sc)=>{let h=o.hm,s=h.sp?.[1+Math.floor(r()*Math.max(1,(h.sp?.length||2)-1))]||o.pos,sq=s.p||s,m=new Ue(md,sq.x,sq.z,{k:"civ",hp:45,st:"idle",y:o.pos.y});m.keep=!0;m.b=b;m.stay=1;m.res=1;m.sp2=1;m.anim=m.a.f?"f_idle_neutral_01":"m_idle_neutral_01";sc&&(m.a.root.scale.setScalar(sc),m.kid=1,m.name="Çocuk");b.pop.push(m);return m};
   r()<.6&&add(Lt(o.a.f?MAL():FEM()));r()<.4&&add(Lt(n4),.62)}
  if((kimT-=dt)<0&&!P.car&&!an(P.pos)){for(let o of G.RES()){let b=o.b;if(!b?.door||o.sp2||o.hm?.seen||ut(b.door,P.pos)>2.3)continue;b.kim=(b.kim||0)+dt+.5;if(b.kim>1.4){b.kim=-20;kimT=4;o.say(Lt(["Kim o?","Kim var orada?","Buyurun, kime bakmıştınız?"]))}break}kimT=Math.max(kimT,.5)}};
 const I0=EK.intr;EK.intr=n=>{let first=n.hm&&!n.hm.seen,r=I0(n);if(first&&n.hm&&!n.tough&&Math.random()<.4){n.hm.noPhone=1;s4(.6,()=>{if(n.dead||n.gone)return;n.say("Ah! Telefonum!");Zt.spark(n.pos.x,n.pos.y+.1,n.pos.z,6);he(1900,.05,.2*Ee(n.pos),"square",600);dP(n)<12&&d.note("Ev sahibi korkudan telefonunu düşürüp kırdı: polisi arayamaz")})}return r};

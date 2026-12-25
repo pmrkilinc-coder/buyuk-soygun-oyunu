@@ -166,4 +166,8 @@ r('this.cd=n.rate,this.a.side=!this.a.side,this.a.pp=0,this.a.pose="punch",this.
 r('t==="punch"){let l=this.pp||0,h=Math.sin(Math.pow(w0(l,0,1),.6)*Math.PI),u=this.side?"L":"R",p=this.side?"R":"L",f=this.side?1:-1;this.arm(u,this.loc(f*.2*(1-h),1.38+h*.14,.2+h*.68),e,l0(0,-1,0),s(0,0,1)),this.arm(p,this.loc(-f*.14,1.42,.3),e,l0(0,-1,0),s(0,.6,.6)),this.curl("R",1.4*e),this.curl("L",1.4*e)}','t==="punch"){let l=w0(this.pp||0,0,1),k=this.cmb||0,wd=l<.2?Math.sin(l/.2*Math.PI):0,h=l<.16?0:Math.sin(Math.pow(Math.min(1,(l-.16)/.84),.55)*Math.PI),u=this.side?"L":"R",p=this.side?"R":"L",f=this.side?1:-1,R=this.root;R.rotation.y+=-f*(.5*h-.2*wd)*e;R.rotation.x+=(.16*h-.05*wd)*e;R.updateMatrixWorld(!0);k===2?this.arm(u,this.loc(f*(.5-.62*h),1.5,.22+h*.5),e,s(f,-.15,0),s(-f*.8,0,.6)):this.arm(u,this.loc(f*(.2-.24*h),1.36+h*.16-wd*.04,.16-wd*.14+h*(k?.92:.78)),e,l0(0,-1,0),s(0,0,1));this.arm(p,this.loc(-f*.13,1.46,.26-h*.08),e,l0(0,-1,0),s(0,.7,.5)),this.curl("R",1.4*e),this.curl("L",1.4*e)}')
 r('["V","Tehdit et (silahın belindeyken yakındaki kişiye)"],','["V","Tehdit et (silahın belindeyken yakındaki kişiye)"],["J","Ortağa ev baskını emri: kapısını kırdığın evlere girer, parayı getirir"],')
 r('(i.seed>>7)%3===0&&d3(i)','(i.seed>>7)%97===0&&d3(i)')
+r('function Xe(i,t,e,n){let s=d.t;','function Xe(i,t,e,n){if(d.cop===1&&e<=1&&!d.wanted)return;let s=d.t;')
+r('i.z<e.z1&&i.y<t.b.y+3)return t','i.z<e.z1&&i.y<t.b.y+3&&(!t.b.apt||i.y>t.b.y-1))return t')
+r('bn.length<6&&ja(h)','bn.filter(q=>!q.b.apt).length<6&&ja(h)')
+r('y0:v+E,y1:i.y+i.h}','y0:v+E,y1:i.apt?(i.kat===i.apt.aptF.length?i.apt.y+i.apt.h:i.y+3.18):i.aptF&&i.aptF.length?i.y+3.18:i.y+i.h}')
 open('index.html','w',encoding='utf8',newline='').write(s)
