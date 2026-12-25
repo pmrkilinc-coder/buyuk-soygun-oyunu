@@ -12,11 +12,12 @@ GitHub Pages ile yayınlamak için: depo ayarları > Pages > Source: `main` dal�
 
 - `index.html`: oyunun kendisi (motor, modeller ve kod tek dosyada, yaklaşık 16 MB).
 - `kaynak/ek.js`: galeri, taksi işi, sokak yarışları, gizli paketler, gardırop ve kariyer ekranını ekleyen modülün okunabilir kaynağı. `index.html` içine gömülüdür; bu kopya yalnızca başvuru içindir.
+- `kaynak/ek2.js`: yan görevler, görev tekrar deneme, kasa matkabı, kayıt aktarma ekranı ve görüntü efektlerinin okunabilir kaynağı. O da `index.html` içine gömülüdür.
 - `.nojekyll`: GitHub Pages'in dosyayı işlemeden sunması için.
 
 ## Kayıt
 
-Kayıt tarayıcının yerel belleğinde tutulur. Başka cihaza taşımak için oyun içinde Ayarlar > "Kayıt metni oluştur" kullanılır.
+Kayıt tarayıcının yerel belleğinde tutulur. Başka cihaza taşımak için oyun içinde Menü > Kayıt aktar > "Kayıt metni oluştur" kullanılır; öbür cihazda açılış ekranındaki "Kayıt metniyle yükle" düğmesine yapıştırılır.
 
 ## Katkılar
 
