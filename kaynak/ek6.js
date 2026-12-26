@@ -78,7 +78,7 @@ EK.threat=()=>{let P=d.player;if(P.busy>0||!EK.canThreat())return;P.busy=1;P.a.p
 const T0b=EK.tb;EK.tb=()=>[...T0b(),...(EK.canThreat()?[["Tehdit","tap","KeyV","f"]]:[])];
 addEventListener("keydown",e=>{e.code==="KeyV"&&d.on&&!Fe&&!e.repeat&&!d.popOn&&EK.threat()});
 // ===== kılıftaki silah =====
-const v3=l0(),holster=p=>{let on=!p.car&&!p.dead&&p.a.m?.visible!==!1,side=p.guns[1]?1:p.guns[11]?11:void 0;let LG=[7,9,10,8,5,4,12,3,2].filter(k=>p.guns[k]&&k!==p.wp),long=LG[0],long2=LG[1];
+const v3=l0(),holster=p=>{let on=!p.car&&!p.dead&&p.a.m?.visible!==!1,side=p.guns[1]?1:p.guns[11]?11:void 0;let LG=[],long=LG[0],long2=LG[1];
  const slot=(key,id,bone,ox,oy,oz,rx,ry,rz)=>{let cur=p[key];if(!on||id===void 0||+id===p.wp){cur&&(cur.visible=!1);return}if(!cur||cur.userData.id!==+id){cur&&p.a.root.remove(cur);cur=p[key]=l3(+id);if(!cur)return;cur.userData.id=+id;p.a.root.add(cur)}cur.visible=!0;let b=p.a.b?.[Ze[bone]];if(!b)return;b.getWorldPosition(v3);p.a.root.worldToLocal(v3);cur.position.set(v3.x+ox,v3.y+oy,v3.z+oz);cur.rotation.set(rx,ry,rz)};
  slot("h1",side,"Pelvis",-.2,-.02,.02,1.45,0,0);slot("h2",long,"Spine2",.02,.05,-.17,-1.2,0,.5);slot("h3",long2,"Spine2",-.02,.05,-.2,-1.2,0,-.5)};
 // ===== aileler + kim o =====
