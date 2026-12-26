@@ -182,4 +182,5 @@ r('c.setMatrixAt(h,Re),l[6]&&c.setColorAt(h,l[6])','c.setMatrixAt(h,Re),l.im=c,l
 r('function ja(i){let t=bn.find(k=>k.b===i);if(t)return t;','function ja(i){let t=bn.find(k=>k.b===i);if(t)return t;EK.aptPre&&EK.aptPre(i);')
 r('l.quad([P,v,I],[W,v,I],[W,v,S],[P,v,S],[0,0,(W-P)/2,0,(W-P)/2,(I-S)/2,0,(I-S)/2]),h.quad([P,v+E,S],[W,v+E,S],[W,v+E,I],[P,v+E,I])','EK.aptQ(i,l,h,P,W,S,I,v,E)||(l.quad([P,v,I],[W,v,I],[W,v,S],[P,v,S],[0,0,(W-P)/2,0,(W-P)/2,(I-S)/2,0,(I-S)/2]),h.quad([P,v+E,S],[W,v+E,S],[W,v+E,I],[P,v+E,I]))')
 r('s<1.5&&!e.car?(i.move(t,0,r),i.a.pose="give"','s<1.5&&Math.abs(i.pos.y-e.pos.y)<1.8&&!e.car?(i.move(t,0,r),i.a.pose="give"')
+r('vt.position.y<g+.2&&(vt.position.y=g+.2),t.a.m.visible','vt.position.y<g+.2&&(vt.position.y=g+.2),EK.camFix&&EK.camFix(vt.position,t,l),t.a.m.visible')
 open('index.html','w',encoding='utf8',newline='').write(s)
