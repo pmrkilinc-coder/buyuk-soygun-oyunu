@@ -8,8 +8,8 @@ let pf=0,crT=0,myCar=null;
 const crash=dt=>{let P=d.player,c=P.car;crT-=dt;if(!c||c.air||c.bt){pf=0;return}myCar=c;let f=Math.abs(c.fwd||0);if(pf-f>7&&pf>11&&crT<0){let hit=d.cars.some(o=>o!==c&&!o.dead&&ut(o.pos,c.pos)<7)||d.peds.some(o=>!o.dead&&!o.car&&o!==P&&ut(o.pos,c.pos)<4);if(hit){crT=6;let cop=d.peds.find(o=>o.k==="cop"&&!o.dead&&ut(o.pos,c.pos)<45);if(cop&&!d.cop){d.note("🚓 Polis kazayı gördü!");Xe("Trafik kazası",c.pos,d.wanted?2:1)}}}pf=f};
 // --- bagaj ---
 const trunk=()=>{let P=d.player,c=myCar;if(P.car||!c||c.dead||c.air||c.bt||d.ctx)return;let r=c.local(0,0,-2.6);if(H2(r.x,r.z,P.pos.x,P.pos.z)>1.5||Math.abs(P.pos.y-c.pos.y)>2)return;
- d.ctx=["Bagaj",()=>{c.trunk=c.trunk||{};let rows=[];for(let id of Object.keys(P.guns).map(Number))id>0&&rows.push([Xi[id].n||Xi[id].name||"Silah","bagaja koy",()=>{c.trunk[id]=P.guns[id];delete P.guns[id];P.wp===id&&P.equip(0);EK.popX();d.note("Bagaja kondu")}]);
-  for(let id of Object.keys(c.trunk).map(Number))rows.push(["▸ "+(Xi[id].n||Xi[id].name||"Silah"),"bagajdan al",()=>{let g=c.trunk[id];delete c.trunk[id];P.give(id,(g.m||0)+(g.r||0));EK.popX();d.note("Bagajdan alındı")}]);
+ d.ctx=["Bagaj",()=>{c.gtrunk=c.gtrunk||{};let rows=[];for(let id of Object.keys(P.guns).map(Number))id>0&&rows.push([Xi[id].n||Xi[id].name||"Silah","bagaja koy",()=>{c.gtrunk[id]=P.guns[id];delete P.guns[id];P.wp===id&&P.equip(0);EK.popX();d.note("Bagaja kondu")}]);
+  for(let id of Object.keys(c.gtrunk).map(Number))rows.push(["▸ "+(Xi[id].n||Xi[id].name||"Silah"),"bagajdan al",()=>{let g=c.gtrunk[id];delete c.gtrunk[id];P.give(id,(g.m||0)+(g.r||0));EK.popX();d.note("Bagajdan alındı")}]);
   rows.length||rows.push(["Bagaj boş","üzerinde silah yok",()=>EK.popX()]);EK.pop("🧰 Bagaj","Yakalanırsan üstündekiler gider; bagajdakiler arabada kalır",rows)}]};
 // --- ATM ---
 const ATM=[];let aIni=0;
