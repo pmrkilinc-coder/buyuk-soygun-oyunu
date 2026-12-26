@@ -1,0 +1,31 @@
+(()=>{
+// ===== ek12: vuruş işareti, hasar efekti, zırhlı para aracı, kuyumcu tezgâhı =====
+const H2=(a,b,c,e)=>Math.hypot(a-c,b-e),TL=n=>"₺"+Math.round(n).toLocaleString("tr-TR");
+let X12={arm:{},kuy:{}};try{X12=Object.assign(X12,JSON.parse(localStorage.bs_x12||"{}"))}catch(e){}
+const sv=()=>{try{localStorage.bs_x12=JSON.stringify(X12)}catch(e){}};
+// --- vuruş işareti + hasar efekti ---
+let hm=null,vg=null,hmT=0,vgT=0;
+const mkUi=()=>{if(hm)return;let s=document.createElement("style");s.textContent="#ekhm{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;opacity:0;z-index:6}#ekhm:before,#ekhm:after{content:'';position:absolute;left:16px;top:0;width:2px;height:34px;background:#fff;box-shadow:0 0 3px #000}#ekhm:before{transform:rotate(45deg)}#ekhm:after{transform:rotate(-45deg)}#ekhm.k:before,#ekhm.k:after{background:#ff3b30}#ekvg{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:5;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(190,0,0,.75) 100%)}";document.head.append(s);hm=document.createElement("div");hm.id="ekhm";vg=document.createElement("div");vg.id="ekvg";document.body.append(vg,hm)};
+const D0=EK.dmg;EK.dmg=(p,t,by)=>{let r=D0(p,t,by);try{let P=d.player;if(r>0&&P){if(p===P){vgT=Math.min(1,vgT+.25+r/60)}else if(by===P||by&&by===P.car){hmT=.22;hm&&hm.classList.toggle("k",p.hp-r<=0)}}}catch(e){}return r};
+const fx=dt=>{mkUi();let P=d.player;hmT=Math.max(0,hmT-dt);vgT=Math.max(0,vgT-dt*.9);hm.style.opacity=hmT>0?Math.min(1,hmT*8):0;let low=P.hp<35&&!P.dead?.28+.18*Math.sin(d.t*6):0;vg.style.opacity=Math.max(vgT,low).toFixed(2)};
+// --- zırhlı para aracı ---
+const AR=[];let ini=0;
+const arInit=()=>{for(let c of ft){let b=c.list.find(q=>q.type==="banka");if(!b)continue;let[n,s]=xs[b.f],x=b.door.x+n*6.5+s*6,z=b.door.z+s*6.5-n*6;AR.push({id:c.id,b,x,z,y:b.y,car:null,men:[],al:0,n:0})}};
+const idle=(s,dt)=>{s.move(dt,0,s.h)};
+const arAlarm=a=>{if(a.al)return;a.al=1;let P=d.player;for(let m of a.men)if(!m.dead){m.k="gang";m.st="fight";m.foe=P;m.task=null}a.men[0]&&!a.men[0].dead&&a.men[0].say("Soygun! Aracı koruyun!");Xe("Zırhlı araç soygunu",P.pos,3)};
+const arTick=()=>{let P=d.player,day=d.day||1;for(let a of AR){let D=H2(a.x,a.z,P.pos.x,P.pos.z);if(!a.car){if(D<170&&D>35&&!(X12.arm[a.id]>day-2)){let c=new ui("truck",a.x,a.z);c.keep=!0;c.h=a.b.rot+Math.PI/2;c.paintTo(0x2b3138);c.arm=1;c.hp=900;a.car=c;a.hp=c.hp;a.al=0;a.n=0;a.men=[];let[n,s]=xs[a.b.f];for(let k of[-1,1]){let m=new Ue(Lt(n4),a.x+n*2.2+s*k*3,a.z+s*2.2-n*k*3,{k:"npc",hp:150,acc:.55});m.keep=!0;m.name="Para nakil görevlisi";m.label="görevliyi";m.give(k>0?3:1,200);m.a.hold=null;m.task=idle;m.hp0=m.hp;a.men.push(m)}}continue}
+  let c=a.car;if(D>260||c.dead&&D>80){for(let m of a.men)m.dead||m.remove();c.dead||c.remove();a.car=null;continue}
+  if(!a.al&&(c.hp<a.hp-5||a.men.some(m=>m.dead||m.hp<m.hp0)||P.aiming&&P.wp>0&&D<13))arAlarm(a)}};
+const arCtx=()=>{let P=d.player;if(P.car||d.ctx)return;for(let a of AR){let c=a.car;if(!c||c.dead||a.done)continue;let r=c.local(0,0,-(c.T?.L||6)/2-.6);if(H2(r.x,r.z,P.pos.x,P.pos.z)>1.7)continue;if(a.men.some(m=>!m.dead)){d.ctx=["Görevliler ayaktayken kasa açılmaz",()=>arAlarm(a)];return}
+  d.ctx=[`Kasa kapısını zorla (${a.n}/5)`,()=>{if(P.pt>0)return;P.a.pose="kick";P.a.pp=0;P.pt=.5;s4(.25,()=>{a.n++;J0.kick(P.pos);d.shake=.2;if(a.n>=5){a.done=1;X12.arm[a.id]=d.day||1;sv();let m=Math.round(t0(45e3,95e3));cn(m);J0.crack(P.pos);J0.cash&&J0.cash();d.note("💰 Zırhlı araçtan "+TL(m)+" çıktı! Polis yolda, kaç!");Xe("Zırhlı araç soygunu",P.pos,3);s4(1,()=>{a.done=0;a.car&&(a.car.arm=0)})}})}];return}};
+// --- kuyumcu tezgâhı ---
+const KY=[];
+const kyInit=()=>{let g=new ht,gl=new ht;for(let c of ft){let L=c.list.filter(q=>q.type==="market").slice(0,2);for(let b of L){let[n,s]=xs[b.f],x=b.door.x-s*2.6+n*.5,z=b.door.z+n*2.6+s*.5,y=Mt(x,z,b.y+2);if(Math.abs(y-b.y)>.6)continue;g.box(x-.6,y,z-.6,x+.6,y+.85,z+.6,[.12,.1,.2]);g.box(x-.62,y+1.45,z-.62,x+.62,y+1.52,z+.62,[.85,.7,.2]);for(let[u,v]of[[-.3,-.2],[.2,.25],[0,-.3],[.3,0],[-.25,.3]])g.box(x+u-.07,y+.85,z+v-.07,x+u+.07,y+.95,z+v+.07,[1,.82,.2]);gl.box(x-.58,y+.85,z-.58,x+.58,y+1.45,z+.58,[.7,.9,1]);de({x0:x-.6,x1:x+.6,z0:z-.6,z1:z+.6,y0:y,y1:y+1.5,b});KY.push({x,y,z,id:b.id,n:0})}}
+ if(KY.length){let m=new L0(g.geo(),st({vertexColors:!0,roughness:.4,metalness:.3}));m.castShadow=!0;N0.add(m);N0.add(new L0(gl.geo(),st({vertexColors:!0,transparent:!0,opacity:.28,roughness:.05})))}};
+const kyCtx=()=>{let P=d.player;if(P.car||d.ctx)return;for(let a of KY){if(Math.abs(a.x-P.pos.x)>1.9||Math.abs(a.z-P.pos.z)>1.9||Math.abs(a.y-P.pos.y)>2)continue;let day=d.day||1;if(X12.kuy[a.id]>=day){d.ctx=["Kuyumcu tezgâhı boş (yarın dolar)",()=>{}];return}
+  d.ctx=[`Kuyumcu camını kır (${a.n}/2)`,()=>{if(P.pt>0)return;P.a.pose="kick";P.a.pp=0;P.pt=.5;s4(.25,()=>{a.n++;J0.glass&&J0.glass(P.pos);d.shake=.2;a.n===1&&Xe("Kuyumcu soygunu",P.pos,2);if(a.n>=2){a.n=0;X12.kuy[a.id]=day;sv();let m=Math.round(t0(9e3,22e3));cn(m);d.note("💎 Altın ve bilezikler: "+TL(m))}})}];return}};
+const MM=EK.mm;EK.mm=(s,r)=>{MM(s,r);let P=d.player;if(!P)return;for(let a of AR)a.car&&!a.car.dead&&s(a.car.pos,r("#00e676",6));for(let a of KY)Math.abs(a.x-P.pos.x)<220&&Math.abs(a.z-P.pos.z)<220&&s(a,r("#ffd54f",3))};
+const TEL=EK.telX;EK.telX=()=>[...TEL(),["Zırhlı para aracı","Bankaların önünde bekler (yaklaşınca haritada yeşil). İki silahlı görevliyi geç, arka kapıyı zorla: ₺45.000–95.000",()=>EK.popX()]];
+const TK=EK.tick;let sl=0;EK.tick=dt=>{TK(dt);if(!d.on||!d.player)return;if(!ini){if(!B1.length)return;ini=1;try{arInit();kyInit()}catch(e){console.error("ek12",e)}}try{fx(dt);arCtx();kyCtx();if((sl-=dt)<0){sl=.4;arTick()}}catch(e){console.error("ek12t",e)}};
+EK._r={AR,KY,get X12(){return X12}};
+})();
