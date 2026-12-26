@@ -29,4 +29,20 @@ const TEL=EK.telX;EK.telX=()=>[...TEL(),["Zırhlı para aracı","Bankaların ön
 let tb=null;const telBtn=()=>{if(!tb){let c=document.createElement('style');c.textContent='#ektel{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:7;width:54px;height:44px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(20,28,34,.72);color:#fff;font-size:24px;line-height:1;padding:0;touch-action:manipulation}#ektel:active{background:rgba(255,180,0,.8)}';document.head.append(c);tb=document.createElement('button');tb.id='ektel';tb.textContent='📱';tb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{EK.phone()}catch(x){}});document.body.append(tb)}tb.hidden=!(d.touch&&d.on&&!d.over&&!d.jail)};
 const TK=EK.tick;let sl=0;EK.tick=dt=>{TK(dt);if(!d.on||!d.player)return;if(!ini){if(!B1.length)return;ini=1;try{arInit();kyInit()}catch(e){console.error("ek12",e)}}try{telBtn();fx(dt);arCtx();kyCtx();if((sl-=dt)<0){sl=.4;arTick()}}catch(e){console.error("ek12t",e)}};
 EK._r={AR,KY,get X12(){return X12}};
+
+ // --- darbe tepkisi: kalas gibi yatmak yerine bel/boyun/baş kemikleri bükülür ---
+ EK._Ze=()=>Ze;
+ EK.flx=A=>{if(A.fdbg){for(const[n,x,y,z]of A.fdbg){const i=Ze[n];i!==undefined&&(Bi.setFromEuler(new We(x,y,z)),A.b[i].quaternion.multiply(Bi))}return}
+  if(!(A.f0>=0))return;const t=d.t-A.f0;if(t<0||t>.5){A.f0=-1;return}
+  const k=(t<.05?t/.05:Math.pow(1-(t-.05)/.45,1.7))*(A.fm||.6),s=A.fs||1,tw=A.ftw||0,
+   q=(n,x,y,z)=>{const i=Ze[n];i!==undefined&&A.b[i]&&(Bi.setFromEuler(new We(x*k,y*k,z*k)),A.b[i].quaternion.multiply(Bi))};
+  if(A.fk===1){q("Head",tw*.45,tw*.2,-s*.75);q("Neck",tw*.15,0,-s*.3);q("Spine2",tw*.3,0,-s*.22);q("Spine",0,0,-s*.1)}
+  else if(s>0){q("Spine1",tw*.5,tw*.12,.38);q("Spine2",tw*.25,0,.2);q("Head",-tw*.2,0,.3);q("L_UpperArm",0,0,tw>0?.5:0);q("R_UpperArm",0,0,tw<0?.5:0)}
+  else{q("Spine1",tw*.3,0,-.34);q("Spine2",0,0,-.2);q("Head",0,0,-.4)}
+  q("L_Thigh",0,0,-.22);q("R_Thigh",0,0,-.22);q("L_Calf",0,0,.4);q("R_Calf",0,0,.4);A.root.position.y-=.07*k};
+ const H12=EK.hit;EK.hit=(p,dmg,by)=>{H12(p,dmg,by);if(p.car||!(dmg>=3)||!p.a)return;p.flL*=.3;p.flR*=.4;const A=p.a;
+  if(A.fk===1&&d.t-A.f0<.12)return;A.f0=d.t;A.fk=0;A.fs=p.fdd||1;A.fm=w0(.55+dmg*.012,.55,1.15)*(p===d.player?.6:1);A.ftw=(Math.random()<.5?-1:1)*(.6+Math.random()*.4);
+  if(by&&by.pos&&p.k!=="hero"&&p.hp>0&&!(p.down>0)){const a=Math.atan2(p.pos.x-by.pos.x,p.pos.z-by.pos.z);p.pos.x+=Math.sin(a)*.1;p.pos.z+=Math.cos(a)*.1}};
+ const P12=EK.punch;EK.punch=(a,c)=>{P12(a,c);if(!c.a)return;const k=a.a.cmb||0,A=c.a;A.f0=d.t;A.fk=1;A.fs=Math.cos(Math.atan2(a.pos.x-c.pos.x,a.pos.z-c.pos.z)-c.h)>=0?1:-1;A.fm=[.7,.85,1,1.25][k]*(c===d.player?.6:1);A.ftw=(a.a.side?1:-1)*(k===2?1.2:.7)};
+ const C12=EK.combo;EK.combo=p=>{C12(p);let bd=2.1;for(const q of d.peds){if(q===p||q.dead||q.car)continue;const D=Math.hypot(q.pos.x-p.pos.x,q.pos.z-p.pos.z);if(D<bd&&Math.cos(Math.atan2(q.pos.x-p.pos.x,q.pos.z-p.pos.z)-p.h)>.3)bd=D}p.lng=bd<2.1?w0(bd-.72,.1,.75):.14};
 })();

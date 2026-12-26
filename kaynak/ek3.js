@@ -130,7 +130,7 @@ EK.air=(p,dt)=>{if(p.car||!p.a)return;let A=p.a,L=null;if(p.dead||p.swim){p.af=0
   else{L=-.06+Math.sin(d.t*1.7)*.05;A.roll=Math.sin(d.t*1.3)*.06}}
  else if(p.af){p.af=0;p.scr=0;A.roll=0;(A.pose==="hang"||A.pose==="ff")&&(A.pose=null)}
  if(p.fl>0){p.fl-=dt;let k=Math.sin(Math.max(0,p.fl)/.32*Math.PI);L=(L||0)+p.flL*k;A.roll=p.flR*k;p.fl<=0&&(A.roll=0)}
- if(A.pose==="punch"){let k=Math.sin(Math.pow(w0(A.pp||0,0,1),.6)*Math.PI);A.h=p.h+(A.side?-1:1)*.38*k;L=(L||0)+.13*k;A.root.position.x+=Math.sin(p.h)*.14*k;A.root.position.z+=Math.cos(p.h)*.14*k}
+ if(A.pose==="punch"){let k=Math.sin(Math.pow(w0(A.pp||0,0,1),.6)*Math.PI);A.h=p.h+(A.side?-1:1)*.38*k;L=(L||0)+.13*k;A.root.position.x+=Math.sin(p.h)*(p.lng||.14)*k;A.root.position.z+=Math.cos(p.h)*(p.lng||.14)*k}
  L!==null&&(A.lean=L)};
 EK.hit=(p,dmg,by)=>{by&&(p.lastBy=by);if(p.car||!(dmg>=3))return;let f=by?.pos?Math.cos(ang(p.pos,by.pos)-p.h):1,s=f>=0?1:-1;p.fl=.32;p.flL=-s*w0(.12+dmg*.006,.12,.38);p.flR=t0(-.16,.16);p.fdd=s;
  if(p.hp>0){p.k!=="hero"&&(p.stg=Math.max(p.stg||0,.3));if(by){let e=p.eye();Zt.blood(e.x,e.y-.3,e.z)}p===d.player&&(d.shake=Math.max(d.shake||0,.1+dmg*.004));
