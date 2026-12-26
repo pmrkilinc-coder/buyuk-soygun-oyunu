@@ -24,6 +24,11 @@ const tick=dt=>{let P=d.player;if(d.jail||d.over)return;
 EK.pjDone=n=>{if(n){PJ.n+=n;sv();d.title&&d.title("HIRSIZ TESLİM EDİLDİ",`Toplam ${PJ.n} olay çözüldü`)}CALL=null;d.mis||(d.dest=null);nx=t0(20,40)};
 const TX=EK.telX;EK.telX=()=>[...TX(),...(PJ.on?[["Polislik mesaisini bitir",`${PJ.n} olay çözüldü`,()=>{EK.popX();PJ.on=0;sv();end();EK.copOn(0);d.note("Mesai bitti. Karakoldan tekrar başvurabilirsin")}]]:[])];
 const MM=EK.mm;EK.mm=(s,r)=>{MM(s,r);CALL&&!CALL.o?.det&&s(CALL.o?CALL.o.pos:CALL,r("#ff3b30",7))};
-const T=EK.tick;EK.tick=dt=>{T(dt);if(!d.on||!d.player)return;try{tick(dt)}catch(e){console.error("ek13",e)}};
-EK._q={ks:()=>hi.karakol,get PJ(){return PJ},get CALL(){return CALL},mk,set nx(v){nx=v}};
+// uçakla/helikopterle kaçış: yeterince yükselip uzaklaşınca aranma silinir
+let flT=0,flP=null;const flee=dt=>{let P=d.player,c=P.car;if(!d.wanted||!c||!c.T.fly||d.jail){flT=0;flP=null;return}let alt=c.pos.y-Mt(c.pos.x,c.pos.z,c.pos.y+1);if(alt<35){flT=0;flP=null;return}
+ flP||(flP={x:c.pos.x,z:c.pos.z});flT+=dt;let need=c.type==="heli"?26:14,far=Math.hypot(c.pos.x-flP.x,c.pos.z-flP.z);
+ if(flT>need&&far>350){flT=0;flP=null;d.wanted=0;d.lost=0;if(d.heli){try{d.heli.pilot?.remove();d.heli.remove()}catch(e){}d.heli=null}for(let o of d.peds)o.k==="cop"&&!o.dead&&(o.foe=null);d.title&&d.title("İZİNİ KAYBETTİRDİN","Havadan kaçtın, polis seni unuttu");J0.ok&&J0.ok()}
+ else if(flT>3&&!flee.n){flee.n=1;d.note("Havadasın: yüksekte kalıp uzaklaşırsan polis izini kaybeder")}};
+const T=EK.tick;EK.tick=dt=>{T(dt);if(!d.on||!d.player)return;try{flee(dt)}catch(e){console.error("ek13f",e)}try{tick(dt)}catch(e){console.error("ek13",e)}};
+EK._q={get fl(){return[flT,flP,d.player.car&&d.player.car.T.fly,d.player.car&&d.player.car.pos.y]},ks:()=>hi.karakol,get PJ(){return PJ},get CALL(){return CALL},mk,set nx(v){nx=v}};
 })();

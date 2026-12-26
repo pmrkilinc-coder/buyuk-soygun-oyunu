@@ -192,4 +192,7 @@ r('u?vt.position.copy(t.eye()).addScaledVector(a,.3)','u?(e?vt.position.copy(e.l
 r('window.DBG={wanted:zn,','window.DBG={route:(a,b,c,e)=>Ga(a,b,c,e),MIS:v9,startM:$v,endM:l4,wanted:zn,')
 r('function Qx(i){let t=i.node.e.filter','function Qx(i){if(!i.node)return;let t=i.node.e.filter')
 r('''else s.rotation.set(this.lean||0,this.h||0,this.roll||0,"YXZ");if(s.updateMatrixWorld(!0),this.look''','''else s.rotation.set(this.lean||0,this.h||0,this.roll||0,"YXZ"),EK.flx&&EK.flx(this);if(s.updateMatrixWorld(!0),this.look''')
+r('kl=i=>i.every(t=>t.dead||t.gone),','kl=i=>i.every(t=>t.dead||t.gone||t.out),')
+r('(this.k==="civ"||this.k==="clerk")&&Xe("Cinayet",this.pos,2,this)','(this.k==="civ"||this.k==="clerk")&&!this.exG&&Xe("Cinayet",this.pos,2,this)')
+r('this.hp<=0?this.die(e):this.k==="civ"&&e?','this.hp<=0?this.die(e):this.k==="civ"&&!this.exG&&e?')
 open('index.html','w',encoding='utf8',newline='').write(s)
