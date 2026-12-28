@@ -3,7 +3,7 @@
 const pc=()=>d.on&&!d.touch,play=()=>d.on&&!Fe&&!d.popOn&&!d.over;
 const css=document.createElement("style");css.textContent=`#ekpc{position:fixed;right:26px;bottom:26px;z-index:6;pointer-events:none;color:#f4efe4;font:600 14px system-ui,sans-serif;text-shadow:0 1px 3px #000;text-align:right;line-height:1.9}
 @media(max-height:760px) and (min-width:761px){.pz nav{overflow:auto;padding:14px 0!important}.pz nav button{padding:9px 22px!important}.pz nav strong{padding-bottom:12px!important}}
-#ekpc kbd{display:inline-block;min-width:20px;text-align:center;padding:0 7px;margin-left:8px;border-radius:5px;background:#0b1418d0;border:1px solid #f4efe455;font:700 12px/20px system-ui,sans-serif}
+#ekpc kbd{display:inline-block;color:#fff!important;min-width:20px;text-align:center;padding:0 7px;margin-left:8px;border-radius:5px;background:#0b1418d0;border:1px solid #f4efe455;font:700 12px/20px system-ui,sans-serif}
 body.free.play:not(.ui) canvas{cursor:none}
 .gpf{outline:3px solid #ffb400!important;outline-offset:-2px}
 @media(min-width:1000px) and (min-height:561px){body:not(.touch) #ekp .ph:has(button:nth-of-type(8)){width:min(940px,92vw);max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}body:not(.touch) #ekp .ph:has(button:nth-of-type(8)) :is(h3,p,.x){grid-column:1/-1}body:not(.touch) #ekp .ph:has(button:nth-of-type(8)) button{margin:0}}`;document.head.append(css);
