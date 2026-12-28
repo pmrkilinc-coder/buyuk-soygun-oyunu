@@ -24,4 +24,11 @@ const F0=EK.frame;EK.frame=()=>{F0&&F0();if(!ini&&d.booted){ini=1;probe();EK.wea
  if(!v1&&!d.manual){let half=d.on&&d.fps>40;Kt.shadowMap.autoUpdate=!half;half&&(sh^=1)&&(Kt.shadowMap.needsUpdate=!0)}else Kt.shadowMap.autoUpdate=!0};
 EK._o={get gpu(){return gpu},get soft(){return soft},get igp(){return igp},keep,set fake(v){gpu=v;soft=/swift|basic render/i.test(v);igp=!soft&&/intel|radeon(\(tm\))? (graphics|vega|\d{3}m)|microsoft/i.test(v)&&!/nvidia|geforce|rtx|gtx|arc|radeon(\(tm\))? (rx|pro)/i.test(v);document.querySelector("#ekgpu")?.remove();EK.gpuT=1;warn()}};
 EK.gpuName=()=>short();
+// susturucu: tabancaya U ile tak / çıkar
+const pist=()=>{let P=d.player;return P&&!P.dead&&(P.wp===1||P.wp===11)};
+EK.supT=()=>{let P=d.player;if(!P||P.dead||d.jail)return;if(!pist())return d.note(P.W?.sup?"Bu silahın susturucusu silahçıda satılır":"Susturucu takmak için eline tabanca al");
+ let on=P.sup[P.wp]=P.sup[P.wp]?0:1;P.equip(P.wp);J0.reload();d.note(on?"Susturucu takıldı: ateş sesin ihbar edilmez":"Susturucu çıkarıldı")};
+addEventListener("keydown",e=>{e.code==="KeyU"&&d.on&&!Fe&&!d.popOn&&!e.repeat&&EK.supT()});
+const TB=EK.tb;EK.tb=()=>{let r=TB();!d.touch&&pist()&&!d.player.car&&r.push([d.player.sup[d.player.wp]?"Sustur. ✓":"Susturucu","tap","KeyU","h"]);return r};
+const TX=EK.telX;EK.telX=()=>[...TX(),["Susturucu tak / çıkar","Elindeki tabancaya (klavyede U)",()=>{EK.popX();EK.supT()}]];
 })();
