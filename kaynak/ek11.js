@@ -21,8 +21,8 @@ const simInit=()=>{let rnd=r2(4711),k=0;for(let c of ft){let L=c.list.filter(b=>
 const sim=dt=>{let P=d.player;for(let i=SM.length;i--;){let a=SM[i],D=H2(a.x,a.z,P.pos.x,P.pos.z);a.m.visible=D<140;if(!a.m.visible)continue;a.m.rotation.z+=dt*2.5;a.m.position.y=a.y+.9+Math.sin(d.t*2+i)*.12;if(D<1.4&&Math.abs(P.pos.y-a.y)<2.5&&!P.car){N0.remove(a.m);SM.splice(i,1);X11.got[a.id]=1;sv();let n=Object.keys(X11.got).length;cn(2500);J0.cash&&J0.cash();d.note(`🥯 Altın simit bulundu! +₺2.500 (${n} adet bulundu, ${SM.length} kaldı)`);if(!SM.length){cn(1e5);d.note("👑 Bütün altın simitleri topladın: ₺100.000 ödül!")}}}};
 try{EK.fp=localStorage.bs_fp==='1'}catch(e){}
 EK.fpT=()=>{EK.fp=!EK.fp;try{localStorage.bs_fp=EK.fp?'1':'0'}catch(e){}d.note(EK.fp?'👁️ Birinci kişi bakışı açık (yürürken ve direksiyonda)':'Üçüncü kişi bakışı')};
-addEventListener('keydown',e=>{e.code==='KeyN'&&d.on&&!e.repeat&&EK.fpT()});
-const TEL=EK.telX;EK.telX=()=>[...TEL(),["Bakış açısı: "+(EK.fp?"birinci kişi":"üçüncü kişi"),"Dokun: karakterin gözünden / arkadan bakış arasında geç (klavyede N)",()=>{EK.popX();EK.fpT()}],["Altın simitler",`${Object.keys(X11.got).length} bulundu · ${SM.length} tanesi şehirlerde bina köşelerinde saklı (her biri ₺2.500)`,()=>EK.popX()]];
+addEventListener('keydown',e=>{e.code==='KeyL'&&d.on&&!Fe&&!d.popOn&&!e.repeat&&EK.fpT()});
+const TEL=EK.telX;EK.telX=()=>[...TEL(),["Bakış açısı: "+(EK.fp?"birinci kişi":"üçüncü kişi"),"Dokun: karakterin gözünden / arkadan bakış arasında geç (klavyede L)",()=>{EK.popX();EK.fpT()}],["Altın simitler",`${Object.keys(X11.got).length} bulundu · ${SM.length} tanesi şehirlerde bina köşelerinde saklı (her biri ₺2.500)`,()=>EK.popX()]];
 const MM=EK.mm;EK.mm=(s,r)=>{MM(s,r);let P=d.player;if(P)for(let a of SM)Math.abs(a.x-P.pos.x)<60&&Math.abs(a.z-P.pos.z)<60&&s(a,r("#ffc400",3))};
 const TK=EK.tick;EK.tick=dt=>{TK(dt);if(!d.on||!d.player)return;if(!sIni){if(!B1.length)return;sIni=1;try{simInit()}catch(e){console.error("ek11",e)}}try{sim(dt)}catch(e){console.error("ek11t",e)}};
 EK._s={SM,taxiStart,get TX(){return TX},get X11(){return X11}};
