@@ -32,7 +32,7 @@ const freeAt=(c,x,z)=>!C.some(o=>o!==c&&o.cv!=="heli"&&H2(o.pos.x,o.pos.z,x,z)<6
 const tele=(c,R,L,s)=>{for(let k=0;k<14;k++)for(let g of k?[-1,1]:[1]){let u=s+g*k*2.5;if(u<0||u>L[L.length-1]-6)continue;let q=at_(R,L,u);if(freeAt(c,q[0],q[2])){let v=Math.min(12,lead?lead.speed:0);put(c,q[0],q[2],q[3],q[1],v);c.rs=v;c.lost=0;return 1}}return 0};
 let FR=-1,RL=null,RR=null,SO=[];// SO: izdeki gerçek sıra, kimse kimseyi sollamak zorunda kalmaz
 const drive=(c,dt)=>{if(c.cv==="pol")c.siren=!!lead&&lead.speed>2;
- if(rt&&rt.c===c)return front(c,dt);if(!lead||TR.length<2)return stop(c);
+ if(rt&&rt.c===c)return front(c,dt);if(!lead||TR.length<2||rt&&rt.dur&&c.cv==="lim")return stop(c);
  if(FR!==d.t){FR=d.t;let e=TR[TR.length-1];RR=H2(e[0],e[2],lead.pos.x,lead.pos.z)>.3?[...TR,[lead.pos.x,lead.pos.y,lead.pos.z]]:TR;RL=cum(RR);let O=order();for(let c of O){let o=proj(RR,RL,c.pos);c.ps=o.s;c.pd=o.d}SO=O.slice().sort((a,b)=>(a.pd>9)-(b.pd>9)||(a.pd>9?0:b.ps-a.ps))}
  let R=RR,L=RL,T=L[L.length-1],i=SO.indexOf(c)+1,want=T-i*(rt&&rt.ev&&rt.L[rt.L.length-1]-rt.s<70?6.9:GAP),o={s:c.ps,d:c.pd},D=ut(c.pos,lead.pos),gap=want-o.s,see=Tl(c.pos.x,c.pos.y,c.pos.z);
  c.lost=o.d>9||gap>70||gap>6&&c.speed<.8?(c.lost||0)+dt:Math.max(0,(c.lost||0)-dt*2);
