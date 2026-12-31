@@ -16,7 +16,7 @@ const door=(lz,hw,h,iron)=>{let S=B().S,W=B().WP,o={lz,hw,v:0,g:[],s:null};for(l
 const solid=(o,on)=>{let S=B().S;if(on&&!o.s){let a=B().WP(-o.hw,o.lz-.12),b=B().WP(o.hw,o.lz+.12);o.s={x0:Math.min(a.x,b.x),x1:Math.max(a.x,b.x),z0:Math.min(a.z,b.z),z1:Math.max(a.z,b.z),y0:S.y-1,y1:S.y+2.8};de(o.s)}else if(!on&&o.s){Va(o.s);o.s=null}};
 const doors=dt=>{let S=B().S,P=d.player,own=B().X.own,q=Fl(),C=EK._k?.C||[];D.forEach((o,i)=>{let c=o.near(),r=H2(q.x,q.z,c.x,c.z),R=i?3.6:P.car?26:9,op=!own||!!d.mis;
   if(!op){if(i===0&&O.k!=="oto")op=O.k==="acik";else op=r<R&&Math.abs(q.y-S.y)<3;
-   if(!op&&i===0&&O.k!=="kilit")op=C.some(k=>!k.dead&&k.cv!=="heli"&&H2(k.pos.x,k.pos.z,c.x,c.z)<(k.speed>1?20:4.5));
+   if(!op&&i===0&&O.k!=="kilit")op=C.some(k=>!k.dead&&!k.T.fly&&H2(k.pos.x,k.pos.z,c.x,c.z)<(k.speed>1?20:4.5));
    if(!op)op=[...B().GD,...B().MN,...C.flatMap(k=>k.crew)].some(g=>!g.dead&&!g.car&&(g.sp>.5||i===1)&&H2(g.pos.x,g.pos.z,c.x,c.z)<(i?1.6:2.2))}
   let was=o.v;o.v=w0(o.v+(op?1:-1)*dt*(i?2.6:1.1),0,1);if(was===0&&o.v>0||was===1&&o.v<1)r<40&&J0.door?.(c);solid(o,o.v<.35);let e=o.v*o.v*(3-2*o.v)*1.62;for(let g of o.g){g.rotation.y=g.base+g.sd*e*o.dir;g.visible=H2(q.x,q.z,S.x,S.z)<600}})};
 // --- konvoy avluya girer: yoldan kapıya, fıskiyenin çevresinden evin önüne ---
@@ -26,7 +26,7 @@ EK.avlu=(F,n)=>{let S=B().S,W=B().WP,g=S.dr,P=F.slice(0,Math.max(1,F.length-3)).
  for(let t=0;t<4;t++){let Q=R.map(q=>q.slice());for(let i=1;i<R.length-1;i++)for(let m of[0,2])R[i][m]=(Q[i-1][m]+Q[i][m]*2+Q[i+1][m])/4}
  let k0=W(0,-3.6),bd=1e9;R.forEach((q,i)=>{q[1]=Mt(q[0],q[2],S.y+2);let e=H2(q[0],q[2],k0.x,k0.z);e<bd&&(bd=e,dk=i)});return R.slice(0,Math.min(R.length,dk+Math.round((n*6.9+14)/1.5)+1))};
 // --- emirler ---
-const all=()=>[...B().GD,...B().MN,...(EK._k?.C||[]).flatMap(c=>c.crew)].filter(c=>!c.dead&&!c.gone);
+const all=()=>[...B().GD,...B().MN,...(EK._k?.C||[]).flatMap(c=>c.crew),...(EK._t?.T||[])].filter(c=>!c.dead&&!c.gone);
 const pal=o=>o.k==="hero"||o.k==="npc"||o.k==="clerk";
 EK.foe=(o,c)=>{if(o===tgt)return!0;if(!B().X.own||!O.iz||pal(o)||!inn(o.pos)||d.mis||!B().GD.includes(c)&&!inn(c.pos))return!1;if(o.k==="cop"&&!d.wanted)return!1;if(o.k==="gang")return!0;return(o.izT||0)>5};
 if(O.iz===void 0)O.iz=1;
@@ -53,5 +53,5 @@ const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player||!B()?.S?.R)return;try{
  if(inn(Fl())&&!d.mis&&!d.wanted&&!d.jail&&(raid-=dt)<0){raid=t0(300,480);baskin()}
  }catch(e){err++<3&&console.error("ek18",e)}};
 const baskin=()=>{for(let k=0;k<3;k++){let p=B().WP(-24+k*2.5,22-k),c=new Ue(["Male_Adult_10","Male_Adult_05","Male_Adult_14"][k],p.x,p.z,{k:"gang",hp:70,wp:1,acc:.25});c.name="İzinsiz giren";c.st="fight";c.foe=d.player;c.iz=1}d.note("⚠ Malikaneye izinsiz girenler var!")};
-EK._e={O,D,inn,baskin,set,get tgt(){return tgt},set tgt(v){tgt=v}};
+EK._e={hunt,wait,O,D,inn,baskin,set,get tgt(){return tgt},set tgt(v){tgt=v}};
 })();

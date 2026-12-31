@@ -46,12 +46,21 @@ const diveTick=dt=>{let P=d.player,under=P.swim&&!P.car&&(P.dy??-1.1)<-1.7;if(!P
  if(P.swim)for(let c of chests()){if(!c.m)continue;let D=ut(c,P.pos);if(D<75&&!c.hint){c.hint=1;d.note("Yakında batık bir sandık var. Dalmak için Eğil (C), çıkmak için Zıpla (Boşluk)")}if(D<2.4&&Math.abs(P.pos.y-c.y)<2.6){N0.remove(c.m);c.m=null;X.ch.push(c.id);sv();cn(c.v);J0.ok();d.title&&d.title("BATIK SANDIK",`${TL(c.v)} · ${X.ch.length}/${CH.length}`)}}};
 // ===== havaray =====
 let RL=null,rail=null;
+// ayaklar yolun iki yanına basar; hiçbir yolun üstüne ayak dikilmez
+const HW=r=>r.hw==="bridge"?8.2:r.hw?6.9:5.75;
+const yolda=(x,z,m=.32)=>{for(let r of B1){let w=HW(r)+m,p=r.pts;for(let k=0;k<p.length-1;k++){let a=p[k],b=p[k+1];if(Math.min(a[0],b[0])-w>x||Math.max(a[0],b[0])+w<x||Math.min(a[2],b[2])-w>z||Math.max(a[2],b[2])+w<z)continue;let X=b[0]-a[0],Z=b[2]-a[2],t=w0(((x-a[0])*X+(z-a[2])*Z)/(X*X+Z*Z||1),0,1);if(Math.hypot(a[0]+X*t-x,a[2]+Z*t-z)<w)return!0}}return!1};
+const LG=[];EK._ray={LG,yolda};
+const legs=(pts,len,H,g,col)=>{let T=len[len.length-1],at=s=>{let i=1;while(i<len.length-1&&len[i]<s)i++;let a=pts[i-1],b=pts[i],l=len[i]-len[i-1]||1,f=(s-len[i-1])/l;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,(b[0]-a[0])/l,(b[2]-a[2])/l]},last=-99;
+ for(let s=17;s<T-6;s+=34)for(let o of[0,3,-3,6,-6,9,-9,12,-12,15,-15]){let u=s+o;if(u<4||u>T-4||u-last<14)continue;let[x,y,z,dx,dz]=at(u),n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;let P=null;for(let w of[6.35,7.6,8.95]){let q=[[x-dz*w,z+dx*w],[x+dz*w,z-dx*w]];if(q.every(([a,b])=>!yolda(a,b)&&!h2({x:a,z:b},.4,Mt(a,b)+.5))){P=q;P.w=w;break}}if(!P)continue;last=u;
+  for(let[a,b]of P){let gy=c2(a,b);g.box(a-.3,gy-1.5,b-.3,a+.3,y+H-.4,b+.3,col);de({x0:a-.3,x1:a+.3,z0:b-.3,z1:b+.3,y0:gy-2,y1:y+H-.4});LG.push([a,b])}
+  let v=l0(P[1][0]-P[0][0],0,P[1][1]-P[0][1]),W=v.length();g.add(new se(.7,.6,W+.7),new _0().compose(l0(x,y+H-.62,z),new Bt().setFromUnitVectors(l0(0,0,1),v.normalize()),l0(1,1,1)),col);break}};
 const railBuild=()=>{if(RL)return RL;let st_=[0,1,2].map(i=>ft[i]).filter(Boolean).map(c=>({c,x:c.x+tt*Math.floor(c.nx/2),z:c.z+tt*Math.floor(c.nz/2),n:c.n.split(" —")[0]}));if(st_.length<2)return RL={off:1};st_[1]&&st_[0].n===st_[1].n&&(st_[0].n+=" Avrupa",st_[1].n+=" Anadolu");
  let pts=[];st_.forEach((s,i)=>{if(i){let r=Ga(st_[i-1].x,st_[i-1].z,s.x,s.z).pts;for(let q of r){let l=pts[pts.length-1];(!l||Math.hypot(l[0]-q[0],l[2]-q[2])>1.5)&&pts.push([q[0],q[1],q[2]])}}});if(pts.length<2)return RL={off:1};
  let H=7.4,len=[0],g=new ht,up=l0(0,0,1),B=[.62,.64,.68],Pc=[.5,.5,.52],acc=0;for(let i=1;i<pts.length;i++){let a=pts[i-1],b=pts[i],dv=l0(b[0]-a[0],b[1]-a[1],b[2]-a[2]),L=dv.length();len.push(len[i-1]+L);if(L<.1)continue;
   g.add(new se(1,.75,L+.6),new _0().compose(l0((a[0]+b[0])/2,(a[1]+b[1])/2+H,(a[2]+b[2])/2),new Bt().setFromUnitVectors(up,dv.clone().normalize()),l0(1,1,1)),B);
-  for(acc+=L;acc>34;acc-=34){let f=1-(acc-34)/L,x=a[0]+(b[0]-a[0])*f,z=a[2]+(b[2]-a[2])*f,y=a[1]+(b[1]-a[1])*f,gy=Mt(x,z);g.box(x-.35,gy-1,z-.35,x+.35,y+H-.3,z+.35,Pc);g.box(x-.9,y+H-.75,z-.9,x+.9,y+H-.35,z+.9,Pc)}}
- for(let s of st_){let bd=1e9;pts.forEach((q,i)=>{let D=Math.hypot(q[0]-s.x,q[2]-s.z);D<bd&&(bd=D,s.s=len[i],s.y=q[1])});s.gx=s.x+5.5;s.gz=s.z+5.5;g.box(s.gx-.25,s.y,s.gz-.25,s.gx+.25,s.y+H+1.6,s.gz+.25,[.1,.35,.8]);g.box(s.gx-1.6,s.y+H-.9,s.gz-1.6,s.gx+1.6,s.y+H-.6,s.gz+1.6,[.1,.35,.8]);g.box(s.gx-.9,s.y+3,s.gz-.3,s.gx+.9,s.y+3.6,s.gz+.3,[.95,.95,.95])}
+  }
+ legs(pts,len,H,g,Pc);
+ for(let s of st_){let bd=1e9;pts.forEach((q,i)=>{let D=Math.hypot(q[0]-s.x,q[2]-s.z);D<bd&&(bd=D,s.s=len[i],s.y=q[1])});s.gx=s.x+6.4;s.gz=s.z+6.4;g.box(s.gx-.25,s.y,s.gz-.25,s.gx+.25,s.y+H+1.6,s.gz+.25,[.1,.35,.8]);g.box(s.gx-1.6,s.y+H-.9,s.gz-1.6,s.gx+1.6,s.y+H-.6,s.gz+1.6,[.1,.35,.8]);g.box(s.gx-.9,s.y+3,s.gz-.3,s.gx+.9,s.y+3.6,s.gz+.3,[.95,.95,.95])}
  let m=new L0(g.geo(),st({vertexColors:!0,roughness:.85}));m.frustumCulled=!1;m.castShadow=!1;N0.add(m);
  let tg=new ht;tg.box(-1.35,.4,-5.2,1.35,3.1,5.2,[.93,.93,.95],1,!0);tg.box(-1.37,1.55,-4.9,1.37,2.5,4.9,[.08,.12,.18]);tg.box(-1.37,.75,-5.21,1.37,1.05,5.21,[.82,.1,.1]);tg.box(-.5,0,-4,.5,.4,-2.6,[.2,.2,.22]);tg.box(-.5,0,2.6,.5,.4,4,[.2,.2,.22]);
  let tgeo=tg.geo(),tm=st({vertexColors:!0,roughness:.5,metalness:.2}),cars=[0,1,2].map(()=>{let c=new L0(tgeo,tm);c.castShadow=!0;N0.add(c);return c});
