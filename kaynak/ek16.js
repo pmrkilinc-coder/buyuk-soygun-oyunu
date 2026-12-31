@@ -8,7 +8,7 @@ document.querySelector("#new")?.addEventListener("click",()=>{X=fresh();sv();for
 let S=null,scan=0;const GD=[],MN=[];
 // --- unvan ve gelir ---
 const RK=[[0,"Sokak çocuğu"],[15,"Mahalle abisi"],[30,"Semt reisi"],[50,"Şehir baronu"],[80,"Bölge baronu"],[110,"Büyük baron"],[130,"Türkiye'nin baronu"]];
-const T_=()=>Object.keys(X.terr).length,pts=()=>T_()*10+(X.own?20:0)+(X.tac?30:0),rk=()=>{let p=pts(),i=0;while(i<RK.length-1&&p>=RK[i+1][0])i++;return i};
+const T_=()=>Object.keys(X.terr).length,pts=()=>T_()*10+(X.own?20:0)+(X.tac?30:0),rk=()=>{let p=pts(),i=0;while(i<RK.length-1&&p>=RK[i+1][0])i++;return X.gift?Math.max(3,i):i};
 const tInc=i=>2e4+i*6e3,inc=()=>(X.own?15e3:0)+(X.tac?6e4:0)+ft.reduce((s,c,i)=>s+(X.terr[c.id]?tInc(i):0),0);
 const nm=c=>c.id==="istb"?"İstanbul Anadolu":c.n.split(" —")[0],now=()=>(d.day||1)*24+(d.time||0);
 // --- malikane yeri: İstanbul'a yakın, düz, yola komşu, boş arazi ---
@@ -114,13 +114,13 @@ const upg=()=>EK.pop("Malikaneyi büyüt","",[[`Koruma sayısı: ${X.g}/8`,X.g<8
  [X.car?"Spor araba: garajında":`Garaja Roma 458 · ${TL(15e4)}`,"Malikane garajında seni bekler",()=>X.car?EK.popX():buy(15e4,()=>{X.car=1},"Roma 458 malikanenin garajında")],[X.heli?"Helikopter: pistte":`Helikopter · ${TL(3e5)}`,"Malikane pistinde hazır bekler",()=>X.heli?EK.popX():buy(3e5,()=>{X.heli=1},"Helikopter pistte seni bekliyor")]]);
 const take=()=>{let a=Math.floor(X.v);if(a<1)return d.note("Kasa boş. Haraç zamanla birikir");X.v=0;sv();cn(a);J0.cash?.();d.note(`Kasadan alındı: ${TL(a)}`)};
 const home=()=>{EK.popX();let P=d.player;if(!free())return d.note("Şu an malikaneye gidemezsin");EK.fade(1);setTimeout(()=>{P.car&&P.exit(!0);let p=WP(0,-3);P.pos.set(p.x,S.y,p.z);P.vy=0;let m=d.mate;if(m&&!m.dead){m.car&&m.exit(!0);let q=WP(1.6,-3.4);m.pos.set(q.x,S.y,q.z)}EK.fade(0)},700)};
-const panel=()=>{let r=rk(),n=RK[r+1];EK.pop(`👑 ${RK[r][1]}`,`${T_()}/${ft.length} bölge · günlük gelir ${TL(inc())} · kasada ${TL(X.v)}${n?` · sıradaki unvan: ${n[1]}`:""}`,X.own?[["Bölge ele geçir","Rakip çeteyi dağıt, haraca bağla",terr],["Malikaneyi büyüt","Koruma, spor araba, helikopter",upg],[MN.length?"Adamlarını gönder":"Adamlarını çağır","İki silahlı adam peşinden gelir",call],["Malikaneye git","Aranırken ve görevdeyken olmaz",home],["Malikaneyi haritada işaretle","",()=>{EK.popX();d.way={x:S.gate.x,z:S.gate.z};d.note("Malikane işaretlendi")}]]:[["Malikane Baskını görevini işaretle","Baronluk bu görevle başlar",()=>{EK.popX();let M=EK._sd.SIDE.find(m=>m.id==="malikane");d.way={x:M.p.x,z:M.p.z};d.note("Görev haritada işaretlendi: mavi halkaya gir")}]])};
+const panel=()=>{let r=rk(),n=RK[r+1];EK.pop(`👑 ${RK[r][1]}`,`${T_()}/${ft.length} bölge · günlük gelir ${TL(inc())} · kasada ${TL(X.v)}${n?` · sıradaki unvan: ${n[1]}`:""}`,X.own?[...(EK.cvRows?EK.cvRows():[]),["Bölge ele geçir","Rakip çeteyi dağıt, haraca bağla",terr],["Malikaneyi büyüt","Koruma, spor araba, helikopter",upg],[MN.length?"Adamlarını gönder":"Adamlarını çağır","İki silahlı adam peşinden gelir",call],["Malikaneye git","Aranırken ve görevdeyken olmaz",home],["Malikaneyi haritada işaretle","",()=>{EK.popX();d.way={x:S.gate.x,z:S.gate.z};d.note("Malikane işaretlendi")}]]:[["👑 Hemen baron ol","Görevi atla: malikane, korumalar, Roma 458 ve konvoy hemen senin",grant],["Malikane Baskını görevini işaretle","Baronluk bu görevle başlar",()=>{EK.popX();let M=EK._sd.SIDE.find(m=>m.id==="malikane");d.way={x:M.p.x,z:M.p.z};d.note("Görev haritada işaretlendi: mavi halkaya gir")}]])};
 const TX=EK.telX;EK.telX=()=>[...(S&&S.R?[["👑 Baronluk",X.own?`${RK[rk()][1]} · kasada ${TL(X.v)}`:"Malikane, bölgeler, haraç",panel]]:[]),...TX()];
 // --- görevler ---
 const squad=(i,L,o={})=>L.map(([p,y],k)=>{let c=new Ue(["Male_Adult_10","Business_Male_04","Male_Adult_05","Male_Adult_14"][k%4],p.x,p.z,{k:"gang",hp:o.hp||75,wp:[1,2,1,3][k%4],acc:o.acc||.32,st:"guard",see:o.see,...(y===void 0?{}:{y})});c.keep=!0;c.name=o.n||"Cemal’in adamı";i.ents.push(c);return c}),rush=e=>{for(let n of e)n.st="fight",n.foe=Pt()};
 const JM="Karun Cemal",inside=()=>{let[lx,lz]=L2(Fl().x,Fl().z);return Math.abs(lx)<HX&&lz>Z0&&lz<Z1_};
 const EV=()=>{Pt().hp=Pt().mh;Pt().ar=100;d.mate.dead||(d.mate.hp=d.mate.mh)};
-const M1={id:"malikane",n:"Malikane Baskını",c:"ista",a:[3,1],need:0,rw:75e3,ok:()=>!!(S&&S.R),d:"Karun Cemal’in malikanesini bas, tapuyu al, yerine geç.",*run(i){
+const M1={id:"malikane",n:"Malikane Baskını",c:"ista",a:[3,1],need:0,rw:75e3,ok:()=>!!(S&&S.R)&&!X.gift,d:"Karun Cemal’in malikanesini bas, tapuyu al, yerine geç.",*run(i){
  yield Tt(we,"Kerem, küçük işler bitti. Şehrin dışında Karun Cemal’in malikanesi var: kasa, garaj, koruma, ne ararsan.");
  yield Tt(qn,"Cemal bu şehrin baronu. Koltuğunu kendi eliyle vermez.");
  yield Tt(we,"O yüzden kapıyı çalmayacağız. Al şunu, lazım olacak.");
@@ -185,5 +185,6 @@ let ini=0,slow=0,hiT=0,err=0;const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.p
  men(dt);
  if(X.own&&!d.mis&&!d.ctx&&!P.dead){if(near(S.desk,2.2,1))d.ctx=["Baron masası",panel];else if(near(S.safe,2.2))d.ctx=[`Kasa: ${TL(X.v)}`,take];else if(near(S.bed,1.8,1)&&!d.wanted)d.ctx=["Dinlen",()=>{EK.fade(1);setTimeout(()=>{P.hp=P.mh;P.ar=100;d.mate.dead||(d.mate.hp=d.mate.mh);d.time=(d.time+6)%24;EK.fade(0);d.save?.();d.note("Dinlendin: can ve zırh dolu")},700)}]}
  }catch(e){err++<3&&console.error("ek16t",e)}};
-EK._b={get S(){return S},get X(){return X},GD,MN,WP,L2,UP,call,panel,terr,inc,rk,RK,M1,M2,TM};
+const grant=()=>{EK.popX();if(!free())return d.note("Şu an olmaz: önce görevi ve aranmayı bitir");X.own=1;X.gift=1;X.car=1;X.last=now();S.sign.visible=!0;S.gT=0;sv();EK.fade(1);setTimeout(()=>{home();s4(2,()=>{d.title?.("BARON","Malikane ve konvoy artık senin");d.note("👑 Konvoyunu çağırmak için O tuşuna bas ya da telefondan Baronluk menüsünü aç")})},300)};
+EK._b={follow,grant,get S(){return S},get X(){return X},GD,MN,WP,L2,UP,call,panel,terr,inc,rk,RK,M1,M2,TM};
 })();
