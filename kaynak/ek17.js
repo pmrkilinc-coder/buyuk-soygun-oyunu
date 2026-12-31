@@ -26,7 +26,7 @@ const block=c=>{let g=Math.sin(c.h),A=Math.cos(c.h),v=99,E=(x,z,w)=>{let bx=x-c.
 const cum=R=>{let L=[0];for(let k=1;k<R.length;k++)L[k]=L[k-1]+H2(R[k][0],R[k][2],R[k-1][0],R[k-1][2]);return L};
 const proj=(R,L,p,a=0,b=R.length-1)=>{let bd=1e9,s=0,rd=1e9;for(let k=b-1;k>=a;k--){let u=R[k],v=R[k+1],x=v[0]-u[0],z=v[2]-u[2],q=x*x+z*z;if(q<1e-4)continue;let t=w0(((p.x-u[0])*x+(p.z-u[2])*z)/q,0,1),e=H2(u[0]+x*t,u[2]+z*t,p.x,p.z),f=e+Math.max(0,Math.abs(u[1]-p.y)-1.5)*3;f<bd-.05&&(bd=f,rd=e,s=L[k]+t*Math.sqrt(q))}return{s,d:bd}};
 const at_=(R,L,s)=>{let k=0;while(k<R.length-2&&L[k+1]<s)k++;let u=R[k],v=R[k+1],l=L[k+1]-L[k]||1,t=w0((s-L[k])/l,0,1);return[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t,u[2]+(v[2]-u[2])*t,Math.atan2(v[0]-u[0],v[2]-u[2])]};
-const rail=(c,dt,R,L,s,v)=>{let a=at_(R,L,s+1.5)[3],b=at_(R,L,s+4+c.speed*.7)[3];v=Math.min(v,Math.max(6.5,32-Math.abs(Ve(a,b))*24));let r=Math.min(c.rs||0,c.speed+2);r+=w0(v-r,-15*dt,9*dt);c.rs=r=Math.max(0,r);if(r<.15)return stop(c);
+const rail=(c,dt,R,L,s,v)=>{if(!(v>=0)||!(s>=0)){c.rs=0;return stop(c)}let a=at_(R,L,s+1.5)[3],b=at_(R,L,s+4+c.speed*.7)[3];v=Math.min(v,Math.max(6.5,32-Math.abs(Ve(a,b))*24));let r=Math.min(c.rs||0,c.speed+2);r+=w0(v-r,-15*dt,9*dt);c.rs=r=Math.max(0,r);if(r<.15)return stop(c);
  let q=at_(R,L,s+Math.max(1.6,r*.28)),x=q[0]-c.pos.x,z=q[2]-c.pos.z,D=Math.hypot(x,z)||1;c.vx=x/D*r;c.vz=z/D*r;let h=Math.atan2(x,z),e=Ve(c.h,h);if(Math.abs(e)>2.2)e=0;c.h+=w0(e,-(1+r*.32)*dt,(1+r*.32)*dt);c.yaw=0;c.st=w0(e*2.5,-1,1);c.thr=.05;c.brk=0};
 const freeAt=(c,x,z)=>!C.some(o=>o!==c&&o.cv!=="heli"&&H2(o.pos.x,o.pos.z,x,z)<6.5);
 const tele=(c,R,L,s)=>{for(let k=0;k<14;k++)for(let g of k?[-1,1]:[1]){let u=s+g*k*2.5;if(u<0||u>L[L.length-1]-6)continue;let q=at_(R,L,u);if(freeAt(c,q[0],q[2])){let v=Math.min(12,lead?lead.speed:0);put(c,q[0],q[2],q[3],q[1],v);c.rs=v;c.lost=0;return 1}}return 0};
@@ -34,18 +34,18 @@ let FR=-1,RL=null,RR=null,SO=[];// SO: izdeki gerçek sıra, kimse kimseyi solla
 const drive=(c,dt)=>{if(c.cv==="pol")c.siren=!!lead&&lead.speed>2;
  if(rt&&rt.c===c)return front(c,dt);if(!lead||TR.length<2)return stop(c);
  if(FR!==d.t){FR=d.t;let e=TR[TR.length-1];RR=H2(e[0],e[2],lead.pos.x,lead.pos.z)>.3?[...TR,[lead.pos.x,lead.pos.y,lead.pos.z]]:TR;RL=cum(RR);let O=order();for(let c of O){let o=proj(RR,RL,c.pos);c.ps=o.s;c.pd=o.d}SO=O.slice().sort((a,b)=>(a.pd>9)-(b.pd>9)||(a.pd>9?0:b.ps-a.ps))}
- let R=RR,L=RL,T=L[L.length-1],i=SO.indexOf(c)+1,want=T-i*GAP,o={s:c.ps,d:c.pd},D=ut(c.pos,lead.pos),gap=want-o.s,see=Tl(c.pos.x,c.pos.y,c.pos.z);
+ let R=RR,L=RL,T=L[L.length-1],i=SO.indexOf(c)+1,want=T-i*(rt&&rt.ev&&rt.L[rt.L.length-1]-rt.s<70?6.9:GAP),o={s:c.ps,d:c.pd},D=ut(c.pos,lead.pos),gap=want-o.s,see=Tl(c.pos.x,c.pos.y,c.pos.z);
  c.lost=o.d>9||gap>70||gap>6&&c.speed<.8?(c.lost||0)+dt:Math.max(0,(c.lost||0)-dt*2);
  if(c.lost>2&&!c.sw){c.sw=1;sweep(c.pos.x+Math.sin(c.h)*6,c.pos.z+Math.cos(c.h)*6,6)}if(c.lost<.5)c.sw=0;
  if(c.lost>(o.d>9||gap>70?see&&D<70?5:1.2:4.5)&&want>0&&tele(c,R,L,gap>40||o.d>9?want:o.s+9))return;
- if(o.d>9||want<0)return stop(c);
+ if(!(c.ps>=0)||i<1||o.d>9||want<0)return stop(c);
  let v=w0(lead.speed+gap*.8,0,42),b=block(c);if(gap<1&&lead.speed<1)v=0;b<40&&(v=Math.min(v,Math.max(0,(b-2)*.9)));
  let g=Math.sin(c.h),A=Math.cos(c.h);for(let q of[...C,lead]){if(q===c||q.cv==="heli")continue;let bx=q.pos.x-c.pos.x,bz=q.pos.z-c.pos.z,m=bx*g+bz*A-(c.T.L+q.T.L)/2;m>-1&&m<10&&Math.abs(bx*A-bz*g)<2&&(v=Math.min(v,Math.max(0,q.speed+(m-2)*1.3)))}
  rail(c,dt,R,L,o.s,v)};
-const front=(c,dt)=>{let L=lim(),R=rt.R,U=rt.L;if(!d.player.car){rt=null;return stop(c)}let v=d.quick?31:20,b=block(c),k=0,far=L&&L!==c?ut(L.pos,c.pos)-SO.indexOf(L)*GAP:0;while(k<U.length-2&&U[k+1]<(rt.s||0)-6)k++;let o=proj(R,U,c.pos,k,Math.min(R.length-1,k+16));rt.s=o.s;let left=U[U.length-1]-o.s;
+const front=(c,dt)=>{let L=lim(),R=rt.R,U=rt.L;if(!d.player.car){rt=null;return stop(c)}let v=d.quick?31:20,b=block(c),k=0,far=L&&L!==c?ut(L.pos,c.pos)-SO.indexOf(L)*GAP:0;while(k<U.length-2&&U[k+1]<(rt.s||0)-6)k++;let o=proj(R,U,c.pos,k,Math.min(R.length-1,k+16));rt.s=o.s;let left=U[U.length-1]-o.s;if(rt.ev&&L){let q=B().WP(0,-3.6);if(rt.dur||H2(L.pos.x,L.pos.z,q.x,q.z)<3.6){rt.dur=1;left=0}}
  v=Math.min(v,Math.max(2.5,left*.6));far>40&&(v=7);far>62&&(v=0);
  if(b<40&&!(c.fz>0)){v=Math.min(v,Math.max(0,(b-2)*.9));if(v<1){c.wt=(c.wt||0)+dt;if(c.wt>5){c.fz=3;c.wt=0}}else c.wt=0}c.fz>0&&(c.fz-=dt);
- if(left<7){stop(c);if(c.speed<1&&(!L||L.speed<1.5)){rt=null;d.note("Geldik efendim. İnmek için F")}return}
+ if(left<7){stop(c);if(c.speed<1&&(!L||L.speed<1.5)&&(!rt.ev||(rt.w=(rt.w||0)+dt)>4)){rt=null;d.note("Geldik efendim. İnmek için F")}return}
  // tıkanınca: önce sıradan trafiği kenara al, yine olmazsa yolun biraz ilerisinden devam et
  if(far>62||H2(c.pos.x,c.pos.z,c.lx??1e9,c.lz??1e9)>4){c.lx=c.pos.x;c.lz=c.pos.z;c.nm=0}else c.nm=(c.nm||0)+dt;
  if(c.nm>3&&!c.sw){c.sw=1;sweep(c.pos.x+Math.sin(c.h)*7,c.pos.z+Math.cos(c.h)*7,7)}if(c.nm<1)c.sw=0;
@@ -70,13 +70,13 @@ const call=(role,n)=>{if(!B().X.own)return d.note("Konvoy için önce baron olma
  else{let used=C.filter(c=>c.cv!=="heli").length,L=[];for(let k=0;k<n;k++)L.push(mk(role,{x:at.x,z:at.z,h:at.h}));P.car?line(L,{...at,x:at.x-at.ux*GAP*used,z:at.z-at.uz*GAP*used}):spread(L,at)}J0.ok();
  d.note(role==="pol"?"🚓 Polis konvoyu emrinde: siren açık, küçük suçları kapatırlar":role==="heli"?"🚁 Koruma helikopterin tepende":role==="lim"?"Makam aracın geldi: F ile arkaya bin":"Koruma konvoyu geldi: arabana bin, seni takip ederler")};
 const all=()=>{for(let q of ["koruma","pol"])if(by(q).length&&by(q).length<NN(q)){for(let c of by(q))d.player.car===c||drop(c)}let h=by("heli").length||!NN("heli"),k=by("koruma").length,p=by("pol").length,l=by("lim").length;if(k&&p&&l&&h){for(let c of C.slice())d.player.car===c||drop(c);return d.note("Konvoy dağıldı")}k||call("koruma",NN("koruma"));p||call("pol",NN("pol"));l||call("lim",1);h||call("heli",1)};
-const go=(q,n)=>{EK.popX();let P=d.player,L=lim();if(!L||!q)return;let r=r4({x:q.x,z:q.z});if(!r)return;let o=r[0].pts[r[1]];if(H2(o[0],o[2],L.pos.x,L.pos.z)<30)return d.note("Zaten oradayız");EK.fade(1);setTimeout(()=>{try{
+const go=(q,n)=>{EK.popX();let P=d.player,L=lim();if(!L||!q)return;let r=r4({x:q.x,z:q.z});if(!r)return;let S=B().S,ev=S&&H2(q.x,q.z,S.gate.x,S.gate.z)<6,o=ev?[S.q.x,S.q.y,S.q.z]:r[0].pts[r[1]];if(ev&&EK.evde?.(L.pos)||H2(o[0],o[2],L.pos.x,L.pos.z)<30)return d.note("Zaten oradayız");EK.fade(1);setTimeout(()=>{try{
   if(L.dead||P.dead||d.jail)return;if(P.car!==L){P.car&&P.exit(!0);P.enter(L,2)}let m=d.mate;m&&!m.dead&&!m.task&&m.car!==L&&ut(m.car?m.car.pos:m.pos,L.pos)<60&&(m.car&&m.exit(!0),m.enter(L,3));
   for(let c of C)for(let p of c.crew)p.car||(p.a.pose=null,c.seats[p.cvs]||p.enter(c,p.cvs));
   let f=by("pol")[0]||by("koruma")[0]||L;let g=EK.park(L.pos);lead=f;rt=null;let Q=order(1),need=Math.ceil(Q.length*GAP/2.5),R=lay({pos:g,h:g.h},o[0],o[2]);
   if(R.length<8)return d.note("Oraya giden yol bulunamadı");let e=Math.min(need,R.length-6),at=R[e],hx=Math.sin(R[0][3]),hz=Math.cos(R[0][3]);TR=[];for(let k=need-e;k>0;k--)TR.push([R[0][0]-hx*k*2.5,R[0][1],R[0][2]-hz*k*2.5,0]);for(let k=0;k<=e;k++)TR.push([R[k][0],R[k][1],R[k][2],0]);
   sweep(at[0]+Math.sin(at[3])*8,at[2]+Math.cos(at[3])*8,7);put(f,at[0],at[2],at[3],at[1]);Q.forEach((c,k)=>{let q=TR[Math.max(0,TR.length-1-Math.round((k+1)*GAP/2.5))],m=TR[TR.indexOf(q)+1];put(c,q[0],q[2],Math.atan2(m[0]-q[0],m[2]-q[2]),q[1])});
-  {let F=R.slice(e);rt={c:f,x:o[0],z:o[2],R:F,L:cum(F),s:0}}d.note(`${n} yolundayız. Hızlanmak için H, inmek için F`)}finally{EK.fade(0)}},500)};
+  {let F=R.slice(e);if(ev)F=EK.avlu(F,order(1).indexOf(L)+1);rt={c:f,x:o[0],z:o[2],R:F,L:cum(F),s:0,ev}}d.note(`${n} yolundayız. Hızlanmak için H, inmek için F`)}finally{EK.fade(0)}},500)};
 const dest=()=>{let S=B().S,L=[];(d.way||d.dest)&&L.push(["Haritada işaretli yer","",()=>go(d.way||d.dest,"Hedef")]);S&&L.push(["Malikane","",()=>go(S.gate,"Malikane")]);d.mk?.p&&L.push(["Sıradaki hikâye görevi","",()=>go(d.mk.p,"Görev")]);for(let c of ft)L.push([c.id==="istb"?"İstanbul Anadolu":c.n.split(" —")[0],"Şehir merkezi",()=>go({x:c.cx,z:c.cz},"Şehir")]);EK.pop("Nereye gidelim efendim?","Şoförün sürer, konvoy eşlik eder",L)};
 EK.cvIn=c=>{let P=d.player;if(c.cv!=="lim"){d.note(c.cv==="pol"?"Bu eskort aracın; kendi arabana ya da makam aracına bin":"Bu korumalarının aracı");return 1}if(P.enter(c,2)){d.way||d.dest?0:0;dest()}return 1};
 EK.cvRows=()=>B().X.own?[[C.length?"Konvoy menüsü":"👑 Konvoy çağır",`Koruma: ${by("koruma").length?"yanında":"yok"} · Polis: ${by("pol").length?"yanında":"yok"} · Makam aracı: ${lim()?"yanında":"yok"}`,menu]]:[];
