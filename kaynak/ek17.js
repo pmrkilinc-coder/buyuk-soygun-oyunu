@@ -7,7 +7,7 @@ const SZ=[["Küçük",2,2,0],["Büyük",4,4,1],["Dev",6,6,1]];let sz=1;try{let v
 const tot=z=>z[1]+z[2]+z[3]+1,NN=r=>r==="lim"?1:SZ[sz][r==="koruma"?1:r==="pol"?2:3];
 const by=r=>C.filter(c=>c.cv===r&&!c.dead),lim=()=>by("lim")[0],ORD={pol:1,koruma:2,lim:3};
 const man=(m,c,seat,wp,o={})=>{let p=new Ue(m,c.pos.x,c.pos.z,{k:"npc",hp:200,acc:.6});p.keep=!0;p.give(wp,9999);p.name=o.n||"Koruman";p.label=o.l||"korumanı";p.fol=1;p.cvc=c;p.cvs=seat;p.enter(c,seat);c.crew.push(p);return p};
-const mk=(role,at)=>{let c=new ui(role==="pol"?"polis":role==="heli"?"heli":role==="lim"?"sedan":"suv",at.x,at.z,at.h,1052948);c.keep=!0;c.own=1;c.stolen=1;c.cv=role;c.crew=[];c.T={...c.T,top:64,acc:15,grip:1.35,hp:role==="lim"?900:450,n:role==="lim"?"Zırhlı makam aracı":c.T.n};c.hp=c.T.hp;c.script=drive;c.damage=function(t,e){e&&!e.cvc&&ui.prototype.damage.call(this,t,e)};
+const mk=(role,at)=>{let c=new ui(role==="pol"?"polis":role==="heli"?"heli":role==="lim"?"makam":"suv",at.x,at.z,at.h,1052948);c.keep=!0;c.own=1;c.stolen=1;c.cv=role;c.crew=[];c.T={...c.T,top:64,acc:15,grip:1.35,hp:role==="lim"?9999:450,n:role==="lim"?"Zırhlı makam aracı":c.T.n};c.hp=c.T.hp;c.script=drive;c.damage=function(t,e){if(role==="lim")return;e&&!e.cvc&&ui.prototype.damage.call(this,t,e)};
  if(role==="pol")for(let k=0;k<2;k++)man(k?"Police_Male_02":"Police_Male_01",c,k,k?2:1,{n:"Eskort polisi",l:"eskort polisini"});
  else if(role==="heli"){c.script=null;c.pw=1;c.pos.y=at.y;c.pilot=null;man("Business_Male_02",c,0,2,{n:"Pilotun",l:"pilotunu"});man("Business_Male_04",c,1,4)}
  else if(role==="lim")man("Business_Male_02",c,0,1,{n:"Şoförün",l:"şoförünü"});
@@ -32,7 +32,7 @@ const freeAt=(c,x,z)=>!C.some(o=>o!==c&&o.cv!=="heli"&&H2(o.pos.x,o.pos.z,x,z)<6
 const tele=(c,R,L,s)=>{for(let k=0;k<14;k++)for(let g of k?[-1,1]:[1]){let u=s+g*k*2.5;if(u<0||u>L[L.length-1]-6)continue;let q=at_(R,L,u);if(freeAt(c,q[0],q[2])){let v=Math.min(12,lead?lead.speed:0);put(c,q[0],q[2],q[3],q[1],v);c.rs=v;c.lost=0;return 1}}return 0};
 let FR=-1,RL=null,RR=null,SO=[];// SO: izdeki gerçek sıra, kimse kimseyi sollamak zorunda kalmaz
 const drive=(c,dt)=>{if(c.cv==="pol")c.siren=!!lead&&lead.speed>2;
- if(rt&&rt.c===c)return front(c,dt);if(!lead||TR.length<2||rt&&rt.dur&&c.cv==="lim")return stop(c);
+ if(rt&&rt.c===c)return front(c,dt);if(c.pk)return EK.pkDrive(c,dt);if(!lead||TR.length<2||rt&&rt.dur&&c.cv==="lim")return stop(c);
  if(FR!==d.t){FR=d.t;let e=TR[TR.length-1];RR=H2(e[0],e[2],lead.pos.x,lead.pos.z)>.3?[...TR,[lead.pos.x,lead.pos.y,lead.pos.z]]:TR;RL=cum(RR);let O=order();for(let c of O){let o=proj(RR,RL,c.pos);c.ps=o.s;c.pd=o.d}SO=O.slice().sort((a,b)=>(a.pd>9)-(b.pd>9)||(a.pd>9?0:b.ps-a.ps))}
  let R=RR,L=RL,T=L[L.length-1],i=SO.indexOf(c)+1,want=T-i*(rt&&rt.ev&&rt.L[rt.L.length-1]-rt.s<70?6.9:GAP),o={s:c.ps,d:c.pd},D=ut(c.pos,lead.pos),gap=want-o.s,see=Tl(c.pos.x,c.pos.y,c.pos.z);
  c.lost=o.d>9||gap>70||gap>6&&c.speed<.8?(c.lost||0)+dt:Math.max(0,(c.lost||0)-dt*2);
@@ -70,7 +70,7 @@ const call=(role,n)=>{if(!B().X.own)return d.note("Konvoy için önce baron olma
  else{let used=C.filter(c=>c.cv!=="heli").length,L=[];for(let k=0;k<n;k++)L.push(mk(role,{x:at.x,z:at.z,h:at.h}));P.car?line(L,{...at,x:at.x-at.ux*GAP*used,z:at.z-at.uz*GAP*used}):spread(L,at)}J0.ok();
  d.note(role==="pol"?"🚓 Polis konvoyu emrinde: siren açık, küçük suçları kapatırlar":role==="heli"?"🚁 Koruma helikopterin tepende":role==="lim"?"Makam aracın geldi: F ile arkaya bin":"Koruma konvoyu geldi: arabana bin, seni takip ederler")};
 const all=()=>{for(let q of ["koruma","pol"])if(by(q).length&&by(q).length<NN(q)){for(let c of by(q))d.player.car===c||drop(c)}let h=by("heli").length||!NN("heli"),k=by("koruma").length,p=by("pol").length,l=by("lim").length;if(k&&p&&l&&h){for(let c of C.slice())d.player.car===c||drop(c);return d.note("Konvoy dağıldı")}k||call("koruma",NN("koruma"));p||call("pol",NN("pol"));l||call("lim",1);h||call("heli",1)};
-const go=(q,n)=>{EK.popX();let P=d.player,L=lim();if(!L||!q)return;let r=r4({x:q.x,z:q.z});if(!r)return;let S=B().S,ev=S&&H2(q.x,q.z,S.gate.x,S.gate.z)<6,o=ev?[S.q.x,S.q.y,S.q.z]:r[0].pts[r[1]];if(ev&&EK.evde?.(L.pos)||H2(o[0],o[2],L.pos.x,L.pos.z)<30)return d.note("Zaten oradayız");EK.fade(1);setTimeout(()=>{try{
+const go=(q,n)=>{EK.popX();let P=d.player,L=lim();if(!L||!q)return;let r=r4({x:q.x,z:q.z});if(!r)return;let S=B().S,ev=S&&H2(q.x,q.z,S.gate.x,S.gate.z)<6,o=ev?[S.q.x,S.q.y,S.q.z]:r[0].pts[r[1]];if(ev&&EK.evde?.(L.pos)||H2(o[0],o[2],L.pos.x,L.pos.z)<30)return d.note("Zaten oradayız");EK.fade(1);for(let c of C)c.pk=null;setTimeout(()=>{try{
   if(L.dead||P.dead||d.jail)return;if(P.car!==L){P.car&&P.exit(!0);P.enter(L,2)}let m=d.mate;m&&!m.dead&&!m.task&&m.car!==L&&ut(m.car?m.car.pos:m.pos,L.pos)<60&&(m.car&&m.exit(!0),m.enter(L,3));
   for(let c of C)for(let p of c.crew)p.car||(p.a.pose=null,c.seats[p.cvs]||p.enter(c,p.cvs));
   let f=by("pol")[0]||by("koruma")[0]||L;let g=EK.park(L.pos);lead=f;rt=null;let Q=order(1),need=Math.ceil(Q.length*GAP/2.5),R=lay({pos:g,h:g.h},o[0],o[2]);
@@ -85,10 +85,10 @@ addEventListener("keydown",e=>{e.code==="KeyO"&&d.on&&!Fe&&!d.popOn&&!e.repeat&&
 document.querySelector("#new")?.addEventListener("click",()=>{for(let c of C.slice())drop(c);rt=null;setLead(null)});
 const TB=EK.tb;EK.tb=()=>{let r=TB();!d.touch&&B()?.X.own&&r.push(["Konvoy","tap","KeyO","h"]);return r};
 const M0=EK.mm;EK.mm=(s,r)=>{M0(s,r);for(let c of C)c.dead||s(c.pos,r(c.cv==="pol"?"#4aa3ff":c.cv==="heli"?"#7dffb0":c.cv==="lim"?"#ffd23c":"#e8e8e8",4))};
-const fly=dt=>{for(let c of by("heli")){let P=d.player,q=P.car?P.car.pos:P.pos,a=d.t*.3,mv=P.car&&P.car.speed>5,x=q.x+(mv?-Math.sin(P.car.h)*14:Math.cos(a)*24),z=q.z+(mv?-Math.cos(P.car.h)*14:Math.sin(a)*24),y=Mt(q.x,q.z,q.y+1)+40;if(H2(c.pos.x,c.pos.z,q.x,q.z)>190){c.pos.set(q.x-90,y,q.z-90);c.vx=c.vz=c.vy=0}
+const fly=dt=>{for(let c of by("heli")){if(EK.hLand?.(c,dt))continue;let P=d.player,q=P.car?P.car.pos:P.pos,a=d.t*.3,mv=P.car&&P.car.speed>5,x=q.x+(mv?-Math.sin(P.car.h)*14:Math.cos(a)*24),z=q.z+(mv?-Math.cos(P.car.h)*14:Math.sin(a)*24),y=Mt(q.x,q.z,q.y+1)+40;if(H2(c.pos.x,c.pos.z,q.x,q.z)>190){c.pos.set(q.x-90,y,q.z-90);c.vx=c.vz=c.vy=0}
  let X=x-c.pos.x,Z=z-c.pos.z,D=Math.hypot(X,Z)||1,k=Math.min(1,D/22),g=Math.sin(c.h),A=Math.cos(c.h),u=X/D*k,p=Z/D*k;c.ctl={z:u*g+p*A,x:-(u*A-p*g),y:w0((y-c.pos.y)*.15,-1,1),yaw:w0(Ve(c.h,D>12?Math.atan2(X,Z):P.car?P.car.h:c.h),-1,1)};c.pw=1;for(let m of c.crew)m.pos.copy(c.pos)}};
 const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player||!C.length)return;try{let P=d.player;for(let c of C.slice()){if(c.dead||!d.cars.includes(c)||!c.crew.length&&c!==P.car){let r=c.cv;if(c===P.car)continue;if(rt&&rt.c===c){let n=SO.find(o=>o!==c&&!o.dead&&o.crew.length);if(n){rt.c=n;rt.s=Math.max(0,(rt.s||0)-40);n.path=[]}else rt=null}d.note(r==="pol"?"Bir polis eskortu saf dışı kaldı":r==="heli"?"Koruma helikopteri düştü":r==="lim"?"Makam aracı kaybedildi":"Bir koruma cipi kaybedildi");c.dead?(C.splice(C.indexOf(c),1),c.cv=null,c.keep=!1,c.crew.forEach(p=>{p.keep=!1})):drop(c)}}
  if(d.jail){for(let c of C.slice())drop(c);rt=null;return}track();crew(dt);fly(dt);
  if(by("pol").length&&d.wanted&&!d.mis){if(d.wanted>2){for(let c of by("pol"))drop(c);rt=null;d.note("🚓 Polis konvoyu ayrıldı: bu kadar suçu örtemezler")}else if((wT+=dt)>4){wT=0;f3();d.note("🚓 Polis konvoyun olayı kapattı")}}else wT=0}catch(e){err++<3&&console.error("ek17",e)}};
-EK._k={SZ,get sz(){return sz},set sz(v){sz=v},get C(){return C},get TR(){return TR},get rt(){return rt},get lead(){return lead},call,all,go,menu,order,drop};
+EK._k={rail,stop,proj,cum,SZ,get sz(){return sz},set sz(v){sz=v},get C(){return C},get TR(){return TR},get rt(){return rt},get lead(){return lead},call,all,go,menu,order,drop};
 })();
