@@ -220,4 +220,5 @@ r('function Yx(i){if(b1[i])return b1[i];let t=Df[i]','function Yx(i){if(b1[i])re
 r('this.car?.T.sh==="tank"&&!this.car.dead','(this.car?.T.sh==="tank"||this.car?.T.fort)&&!this.car.dead')
 r('if(i.car){let s=i.car;if(s===d.taxi)return;','if(i.car){let s=i.car;if(s===d.taxi)return;if(EK.cvOut?.(s))return;')
 r('t=(r,o)=>r.setTargetAtTime(o,i,.06)','t=(r,o)=>o-o===0&&r.setTargetAtTime(o,i,.06)')
+r('["Hızlan","tap","KeyH","c"],...s]','["Hızlan","tap","KeyH","c"],...n?[["Silah","wpn","","e"]]:[]]')
 open('index.html','w',encoding='utf8',newline='').write(s)
