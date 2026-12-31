@@ -146,5 +146,5 @@ const M8=EK.mm;EK.mm=(s,r)=>{M8(s,r);for(let S of GS||[])s(S,r(S.bm?"#555555":"#
 const TX8=EK.telX;EK.telX=()=>[...TX8(),...(SH&&!SH.off?[["Yük gemisi soygunu",!X8.ship||(d.day||1)>=X8.ship+2?"Açıkta demirli gemi: tekneyle yanaş, muhafızları geç, 3 kasayı boşalt":"Gemi yeni soyuldu; iki gün sonra yeni yük gelir",()=>{EK.popX();d.note("Gemi haritada kırmızı, limanlar mavi, benzinlikler sarı işaretli")}]]:[])];
 const T8=EK.tick;let ini=0,slow=0;EK.tick=dt=>{T8(dt);if(!d.on||!d.player)return;if(!ini){if(!B1.length)return;ini=1;try{rnd=r2(8128);gsInit();vBuild();shipInit()}catch(e){console.error("ek8",e)}}
  hookEx();fireTick(dt);tankTick(dt);gsCtx();shipCtx();if((slow-=dt)<0){slow=.5;gsSlow();vTick();shipSlow()}};
-EK._w={GS:()=>GS,VL:()=>VL,SH:()=>SH,PUD,FR,pud,heat,leak,fire,burnTree,treesNear,gsBoom,shipAlarm,get X8(){return X8}};
+EK._w={treeHide,GS:()=>GS,VL:()=>VL,SH:()=>SH,PUD,FR,pud,heat,leak,fire,burnTree,treesNear,gsBoom,shipAlarm,get X8(){return X8}};
 })();
