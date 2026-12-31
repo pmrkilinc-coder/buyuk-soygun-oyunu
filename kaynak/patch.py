@@ -215,4 +215,5 @@ r('Akıcılık için en hafif çizim açıldı (Ayarlar)','Akıcılık için Hı
 r('if(A<2.6)continue;let m=.6+u*1.1;','if(A<2.6||EK&&EK.nog&&EK.nog(f,$))continue;let m=.6+u*1.1;')
 r('if(!t)return;if(t===d.taxi&&t.tx==="come")','if(!t)return;if(t.cv&&EK.cvIn(t))return;if(t===d.taxi&&t.tx==="come")')
 r('if(i.siren&&!d.wanted&&(i.siren=!1','if(i.siren&&!d.wanted&&!i.cv&&(i.siren=!1')
+r('Math.abs(s.pos.y-r.pos.y)>2.4)continue;let l=s.T.W/2','Math.abs(s.pos.y-r.pos.y)>2.4||s.cv&&r.cv)continue;let l=s.T.W/2')
 open('index.html','w',encoding='utf8',newline='').write(s)
