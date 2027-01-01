@@ -116,7 +116,7 @@ EK.bust=()=>{let P=d.player;if(d.jail)return!0;if(d.over||P.dead||P.swim||P.car?
 const jtick=dt=>{let J=d.jail,P=d.player;J.t+=dt;
  if(J.ph<3){P.busy=.3;P.a.pose="cuff";P.aiming=!1;d.wanted=0}
  if(J.ph===0){P.sp=0;if(J.t>2.6){let car=d.cars.filter(c=>!c.dead&&c.type==="polis"&&ut(c.pos,P.pos)<45&&Math.abs(c.speed)<3&&(!c.seats[0]||c.seats[0].k==="cop")&&!c.seats[2]).sort((a,b)=>ut(a.pos,P.pos)-ut(b.pos,P.pos))[0];
-   if(!car){let r=r4({x:P.pos.x,z:P.pos.z});if(r&&r[0]){let a=r[0].pts[r[1]],b=r[0].pts[r[1]+1]||r[0].pts[r[1]-1],L=Math.hypot(b[0]-a[0],b[2]-a[2])||1,ux=(b[0]-a[0])/L,uz=(b[2]-a[2])/L;if(r[1]+1>=r[0].pts.length){ux=-ux;uz=-uz}let cx=a[0]-uz*2.7,cz=a[2]+ux*2.7;if(Math.hypot(cx-P.pos.x,cz-P.pos.z)<60){car=new ui("polis",cx,cz,Math.atan2(ux,uz));car.jn=1}}}
+   if(!car){let r=r4({x:P.pos.x,z:P.pos.z});if(r&&r[0]){let a=r[0].pts[r[1]],b=r[0].pts[r[1]+1]||r[0].pts[r[1]-1],L=Math.hypot(b[0]-a[0],b[2]-a[2])||1,ux=(b[0]-a[0])/L,uz=(b[2]-a[2])/L;if(r[1]+1>=r[0].pts.length){ux=-ux;uz=-uz}let cx=a[0]-uz*3.6,cz=a[2]+ux*3.6;if(Math.hypot(cx-P.pos.x,cz-P.pos.z)<60){car=new ui("polis",cx,cz,Math.atan2(ux,uz));car.jn=1}}}
    if(car){car.keep=!0;car.siren=!1;car.path=[];J.car=car;J.ph=1;J.t=0;J.cop.say("Yürü bakalım, araca.")}else{EK.fade(1);J.ph=2.5;J.t=0}}}
  else if(J.ph===1){let c=J.car,sd=c.q.seat,q=c.local(sd[0]+c.T.W/2+.45,0,sd[2]-.9),D=ut(P.pos,q);c.brk=1;c.thr=0;if(D>.9&&J.t<11&&!c.dead)P.move(dt,3.1,ang(P.pos,q));
   else{P.enter(c,2)||P.enter(c,3);let dr=c.seats[0];if(!dr){J.cop.a.pose=null;J.cop.enter(c,0);J.cop.st="drive"}u3(c,J.kb.door.x,J.kb.door.z);c.script=(v,t)=>h3(v,t,15,{end:1,rush:1});J.ph=2;J.t=0;d.note("Karakola götürülüyorsun")}}

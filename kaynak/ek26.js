@@ -1,0 +1,25 @@
+// ek26.js — devrilen ağaçlar, yumuşatılmış kaza, uçak makinelisi ve güdümlü füze
+(()=>{
+const FL=[],MS=[],_m=new _0(),_r=new _0(),_t=new _0();let mk=null,err=0,TG=null;
+// --- ağaç: araç çarpınca devrilir, araç yoluna devam eder ---
+const devir=(c,h,dx,dz)=>{let T=EK._w?.treesNear(h.x,h.z,1.3)||[];if(!T.length)return 0;T.sort((a,b)=>Math.hypot(a[0]-h.x,a[2]-h.z)-Math.hypot(b[0]-h.x,b[2]-h.z));let a=T[0];if(Math.hypot(a[0]-h.x,a[2]-h.z)>1.3)return 0;h.kir=1;s4(0,()=>Va(h));a.bz=2;if(a.im){let M=new _0();a.im.getMatrixAt(a.ii,M);FL.push({a,M,t:0,x:dz,z:-dx})}for(let k=0;k<5;k++)Zt.dust(h.x+t0(-.6,.6),(a[1]||c.pos.y)+t0(.3,1.6),h.z+t0(-.6,.6),.7);J0.crash(c.pos,.35);return 1};
+EK.agac=(c,h)=>{if(h.kir)return 1;if(h.r===void 0||h.r>.45)return 0;let f=c.T.fly,v=f?Math.hypot(c.vx,c.vz):Math.hypot(c.vx,c.vz);if(!f&&v<4.5)return 0;let l=v||1;if(!devir(c,h,c.vx/l,c.vz/l))return 0;if(f){c.spd!==void 0&&(c.spd*=.94);c.hp=Math.max(1,c.hp-4)}else{c.vx*=.9;c.vz*=.9;c.T.fort||(c.hp=Math.max(1,c.hp-2))}c===d.player.car&&(d.shake=Math.max(d.shake||0,.18));return 1};
+// --- uçaklar: hepsinde makineli ve füze ---
+for(let k in Df){let T=Df[k];T.fly&&!T.gun&&(T.gun="jet")}
+const pos=o=>o.car?o.car.pos:o.pos,aday=(c,dir,from)=>{let b=null,bs=.9965;const bak=(o,p,h)=>{let v=l0(p.x,p.y+h,p.z).sub(from),D=v.length();if(D<12||D>750)return;let k=v.dot(dir)/D+(o===TG?.0012:0);k>bs&&(bs=k,b=o)};
+ for(let o of d.peds)if(!o.dead&&!o.gone&&!o.car&&o!==d.player&&(o.k==="cop"||o.k==="gang"||o.foe))bak(o,o.pos,1);for(let o of d.cars)o===c||o.dead||o.cv||o.own||!o.seats.some(s=>s&&!s.dead)||bak(o,o.pos,.8);return b};
+EK.ucNis=c=>{let D=vt.getWorldDirection(l0()),f=vt.position.clone().addScaledVector(D,c.T.L*.9+4),h=Yf(f,D,900,d.player),p=f.clone().addScaledVector(D,h.t),t=TG=aday(c,D,vt.position);if(t){let q=pos(t),a=t.T?t:t.car,T=vt.position.distanceTo(q)/700;p=l0(q.x+(a?.vx||0)*T,q.y+.9,q.z+(a?.vz||0)*T)}return{p,d:D,t}};
+EK.fuze=(c,s,by)=>{let m=new ie;if(!mk){mk=[new Rt(.09,.09,1.5,8),new Rt(0,.09,.35,8),st({color:0xd8dce0,roughness:.4,metalness:.3}),new Nt({color:new b0(6,3,.8)}),new ce(.12,8)];mk[0].rotateX(Math.PI/2);mk[1].rotateX(Math.PI/2);mk[1].translate(0,0,.92);mk[4].rotateY(Math.PI);mk[4].translate(0,0,-.78)}m.add(new L0(mk[0],mk[2]),new L0(mk[1],mk[2]),new L0(mk[4],mk[3]));
+ c.fs=-(c.fs||1);let o=c.local(c.fs*Math.min(2.4,c.T.W*.6),.9,c.T.L*.2);m.position.copy(o);N0.add(m);MS.push({m,p:o,v:s.d.clone().multiplyScalar(Math.max(60,c.speed+30)),q:s.p.clone(),t:s.t,T:0,by,c});J0.gun(c.pos,2);d.note(s.t?"🚀 Füze hedefe kilitli":"🚀 Füze gönderildi")};
+const fuzeler=dt=>{for(let i=MS.length;i--;){let f=MS[i];f.T+=dt;if(f.t&&!f.t.dead&&!f.t.gone){let q=pos(f.t);f.q.set(q.x,q.y+.8,q.z)}let D=f.q.clone().sub(f.p),L=D.length(),sp=Math.min(240,80+f.T*190);D.normalize();f.v.normalize().lerp(D,Math.min(1,dt*(3+f.T*9))).normalize().multiplyScalar(sp);let st=Math.min(sp*dt,L),dir=f.v.clone().normalize(),h=Yf(f.p,dir,st+.5,f.by),gy=Mt(f.p.x,f.p.z,f.p.y+1),son=L<sp*dt+1.6||f.T>.25&&(h.who||h.car&&h.car!==f.c||h.t<st)||f.p.y<Math.max(gy,.1)+.15||f.T>7;
+  f.p.addScaledVector(dir,st);f.m.position.copy(f.p);f.m.lookAt(f.p.clone().add(dir));Zt.smoke(f.p.x-dir.x*1.2,f.p.y-dir.y*1.2,f.p.z-dir.z*1.2,.85,.4);Zt.fire(f.p.x-dir.x,f.p.y-dir.y,f.p.z-dir.z);if(son){N0.remove(f.m);MS.splice(i,1);wl(f.p.clone().setY(Math.max(f.p.y,Math.max(gy,.1)+.1)),f.by)}}};
+// kilit işareti
+let el=null;const isaret=()=>{let c=d.player.car,on=c&&c.T.fly&&c.T.gun&&d.player.seat===0&&TG&&!TG.dead&&!TG.gone&&!Fe;if(!el){if(!on)return;el=document.createElement("div");el.style.cssText="position:fixed;width:44px;height:44px;margin:-22px;z-index:4;pointer-events:none;border:2px solid #ff5040;box-shadow:0 0 4px #000";document.body.append(el)}if(on){let q=pos(TG),v=l0(q.x,q.y+.9,q.z).project(vt);if(v.z>1)on=0;else{let R=Kt.domElement.getBoundingClientRect();el.style.left=R.left+(v.x+1)/2*R.width+"px";el.style.top=R.top+(1-v.y)/2*R.height+"px"}}el.style.display=on?"block":"none"};
+let nT=0;const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player)return;try{
+ for(let i=FL.length;i--;){let f=FL[i];f.t+=dt;let k=Math.min(1,f.t/.9),a=f.a;if(f.t>7){a.im.setMatrixAt(a.ii,_m.makeScale(0,0,0));FL.splice(i,1)}else if(k<1||!f.y){let g=k*k*1.5;_r.makeRotationAxis(l0(f.x,0,f.z),g).setPosition(a[0],a[1],a[2]);_t.makeTranslation(-a[0],-a[1],-a[2]);_m.multiplyMatrices(_r,_t).multiply(f.M);a.im.setMatrixAt(a.ii,_m);k>=1&&(f.y=1)}a.im.instanceMatrix.needsUpdate=!0}
+ fuzeler(dt);let c=d.player.car;if(c&&c.T.fly&&c.T.gun&&d.player.seat===0){if((nT-=dt)<0){nT=.15;EK.ucNis(c)}}else TG=null;isaret();
+ // eski kayıt: oyuncu yeni yerleşen bir binanın içinde kaldıysa yola al
+ if(!EK.yrl&&d.t>0){EK.yrl=1;let P=d.player;if(!P.car){let q={x:P.pos.x,z:P.pos.z};if(an(P.pos)||h2(q,.35,P.pos.y,1.7)&&Math.hypot(q.x-P.pos.x,q.z-P.pos.z)>.5){let g=EK._k.onum(P.pos);if(g){let x=g.x-g.uz*5.2,z=g.z+g.ux*5.2;P.pos.set(x,Mt(x,z,P.pos.y+4),z);d.mate&&!d.mate.car&&d.mate.pos.set(x+1,P.pos.y,z+1)}}}}
+}catch(e){err++<3&&console.error("ek26",e)}};
+EK._it=it;EK._u={FL,MS,get TG(){return TG}};
+})();

@@ -47,7 +47,7 @@ const diveTick=dt=>{let P=d.player,under=P.swim&&!P.car&&(P.dy??-1.1)<-1.7;if(!P
 // ===== havaray =====
 let RL=null,rail=null;
 // ayaklar yolun iki yanına basar; hiçbir yolun üstüne ayak dikilmez
-const HW=r=>r.hw==="bridge"?8.2:r.hw?6.9:5.75;
+const HW=r=>r.hw==="bridge"?8.2:r.hw?8.2:7.65;
 const yolda=(x,z,m=.32)=>{for(let r of B1){let w=HW(r)+m,p=r.pts;for(let k=0;k<p.length-1;k++){let a=p[k],b=p[k+1];if(Math.min(a[0],b[0])-w>x||Math.max(a[0],b[0])+w<x||Math.min(a[2],b[2])-w>z||Math.max(a[2],b[2])+w<z)continue;let X=b[0]-a[0],Z=b[2]-a[2],t=w0(((x-a[0])*X+(z-a[2])*Z)/(X*X+Z*Z||1),0,1);if(Math.hypot(a[0]+X*t-x,a[2]+Z*t-z)<w)return!0}}return!1};
 const LG=[];EK._ray={LG,yolda};
 const legs=(pts,len,H,g,col)=>{let T=len[len.length-1],at=s=>{let i=1;while(i<len.length-1&&len[i]<s)i++;let a=pts[i-1],b=pts[i],l=len[i]-len[i-1]||1,f=(s-len[i-1])/l;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,(b[0]-a[0])/l,(b[2]-a[2])/l]},last=-99;

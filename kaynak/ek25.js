@@ -8,7 +8,7 @@ EK.mgBin=c=>{let P=d.player;EK.popX();if(!c||c.dead||P.dead)return 0;if(c.speed>
 const birak=()=>{let c=M.c,g=c.gn;M=null;EK.mgC=null;cross(0);if(c.dead)return;c.script=K().drive;c.thr=0;c.brk=1;if(g&&!g.dead&&g.car===c&&g.seat!==0&&!c.seats[2]){g.exit(!0);g.cvs=2;g.enter(c,2);g.a.play("m_idle_neutral_01")}};
 const yak=()=>{let p=Fl(),b=null,bd=45;for(let c of K().C)if(c.mg&&!c.dead&&c.cv){let s=ut(c.pos,p);s<bd&&(bd=s,b=c)}return b};
 const R0_=EK.nisRows;EK.nisRows=()=>{let r=R0_(),c=!M&&yak();c&&r.push(["🔫 Makineliye ben geçeyim","Cipin üstündeki tüfeği sen kullan",()=>EK.mgBin(c)]);return r};
-const CI=EK.cvIn;EK.cvIn=c=>c.cv==="koruma"&&c.mg?EK.mgBin(c):CI(c);
+const CI=EK.cvIn;EK.cvIn=c=>(c.cv==="lim2"&&EK.limDeg(c),c.cv==="koruma"&&c.mg?EK.mgBin(c):CI(c));
 const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!M)return;try{let P=d.player,c=M.c;if(!d.on||P.car!==c||P.dead||c.dead||d.jail||!c.cv)return birak();
  if(P.seat!==2){P.exit(!0);return birak()}c.script!==surus&&(c.script=surus);K0.idle=0;cross(!Fe&&!EK.nisOn);
  let r=Ve(c.h+M.y,K0.yaw);M.y+=w0(r,-5.5*dt,5.5*dt);c.mg.rotation.y=M.y;let R=P.a.root;if(!P.an){R.rotation.set(0,M.y,0);R.position.set(-Math.sin(M.y)*.6,c.T.H-1.12,-.35-Math.cos(M.y)*.6)}
