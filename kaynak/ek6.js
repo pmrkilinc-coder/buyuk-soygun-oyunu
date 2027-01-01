@@ -52,7 +52,7 @@ const yolda=(x,z,m=.32)=>{for(let r of B1){let w=HW(r)+m,p=r.pts;for(let k=0;k<p
 const LG=[];EK._ray={LG,yolda};
 const legs=(pts,len,H,g,col)=>{let T=len[len.length-1],at=s=>{let i=1;while(i<len.length-1&&len[i]<s)i++;let a=pts[i-1],b=pts[i],l=len[i]-len[i-1]||1,f=(s-len[i-1])/l;return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,(b[0]-a[0])/l,(b[2]-a[2])/l]},last=-99;
  for(let s=17;s<T-6;s+=34)for(let o of[0,3,-3,6,-6,9,-9,12,-12,15,-15]){let u=s+o;if(u<4||u>T-4||u-last<14)continue;let[x,y,z,dx,dz]=at(u),n=Math.hypot(dx,dz)||1;dx/=n;dz/=n;let P=null;for(let w of[6.35,7.6,8.95]){let q=[[x-dz*w,z+dx*w],[x+dz*w,z-dx*w]];if(q.every(([a,b])=>!yolda(a,b)&&!h2({x:a,z:b},.4,Mt(a,b)+.5))){P=q;P.w=w;break}}if(!P)continue;last=u;
-  for(let[a,b]of P){let gy=c2(a,b);g.box(a-.3,gy-1.5,b-.3,a+.3,y+H-.4,b+.3,col);de({x0:a-.3,x1:a+.3,z0:b-.3,z1:b+.3,y0:gy-2,y1:y+H-.4});LG.push([a,b])}
+  for(let[a,b]of P){let gy=c2(a,b);g.box(a-.3,gy-1.5,b-.3,a+.3,y+H-.4,b+.3,col);de({x0:a-.3,x1:a+.3,z0:b-.3,z1:b+.3,y0:gy-2,y1:y+H-.4});LG.push([a,b,y+H-.32])}
   let v=l0(P[1][0]-P[0][0],0,P[1][1]-P[0][1]),W=v.length();g.add(new se(.7,.6,W+.7),new _0().compose(l0(x,y+H-.62,z),new Bt().setFromUnitVectors(l0(0,0,1),v.normalize()),l0(1,1,1)),col);break}};
 const railBuild=()=>{if(RL)return RL;let st_=[0,1,2].map(i=>ft[i]).filter(Boolean).map(c=>({c,x:c.x+tt*Math.floor(c.nx/2),z:c.z+tt*Math.floor(c.nz/2),n:c.n.split(" —")[0]}));if(st_.length<2)return RL={off:1};st_[1]&&st_[0].n===st_[1].n&&(st_[0].n+=" Avrupa",st_[1].n+=" Anadolu");
  let pts=[];st_.forEach((s,i)=>{if(i){let r=Ga(st_[i-1].x,st_[i-1].z,s.x,s.z).pts;for(let q of r){let l=pts[pts.length-1];(!l||Math.hypot(l[0]-q[0],l[2]-q[2])>1.5)&&pts.push([q[0],q[1],q[2]])}}});if(pts.length<2)return RL={off:1};

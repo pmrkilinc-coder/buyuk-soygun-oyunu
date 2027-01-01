@@ -6,7 +6,7 @@ EK.kam=(l,p,h)=>{let L=Math.hypot(p.x,p.z)||1,rx=-p.z/L,rz=p.x/L,m=h;for(let[a,b
 // ---------- kapıda nöbet: sen evdeyken kimse içeri girmez ----------
 const HAZ=["hazir"],ic=p=>{let S=B().S;if(!S||!S.R||Math.abs(p.y-S.y)>12)return 0;let[a,b]=B().L2(p.x,p.z);return Math.abs(a)<14.4&&b>2.9&&b<22.4};EK.evIc=ic;
 const hazir=(c,on)=>{if(on){c.a.pose="hazir";c.aiming=!1;c.a.gun&&(c.a.gun.visible=!1)}else if(c.a.pose==="hazir"){c.a.pose=null;c.a.gun&&(c.a.gun.visible=!0)}};EK.hazir=hazir;
-let PO=[];EK.kapi=(c,dt)=>{let P=d.player,S=B().S;if(P.car||!ic(P.pos)){if(c.nb!==void 0){hazir(c,0);c.nb=void 0}return 0}if(c.nb===void 0||PO[c.nb]!==c){let k=0;while(PO[k]&&PO[k]!==c&&!PO[k].dead&&!PO[k].gone&&PO[k].nb===k)k++;PO[k]=c;c.nb=k;c.nt=0}
+let PO=[];EK.nobetK=(c,dt)=>{let P=d.player,S=B().S;if(P.car||!ic(P.pos)){if(c.nb!==void 0){hazir(c,0);c.nb=void 0}return 0}if(c.nb===void 0||PO[c.nb]!==c){let k=0;while(PO[k]&&PO[k]!==c&&!PO[k].dead&&!PO[k].gone&&PO[k].nb===k)k++;PO[k]=c;c.nb=k;c.nt=0}
  let s=c.nb%2?1:-1,z=-2-(c.nb>>1)*1.7,q=B().WP(s*5.4,z),D=H2(q.x,q.z,c.pos.x,c.pos.z),[a,b]=B().L2(c.pos.x,c.pos.z),up=c.pos.y>S.y+2;c.nt+=dt;
  if(D>.5){hazir(c,0);if(up||c.nt>9||D>60){if(!Tl(c.pos.x,c.pos.y,c.pos.z)||c.nt>9||up){c.pos.set(q.x,Mt(q.x,q.z,S.y+1),q.z);c.vy=0}return c.move(dt,0,c.h),1}let g=q;if(b>2)g=Math.abs(a)>1&&b>4.6?B().WP(0,4.4):B().WP(0,-1.2);c.move(dt,D>4?5.2:2.4,Math.atan2(g.x-c.pos.x,g.z-c.pos.z))}
  else{let o=B().WP(0,z);c.nt=0;c.move(dt,0,Math.atan2(o.x-c.pos.x,o.z-c.pos.z));hazir(c,c.sp<.3)}return 1};
