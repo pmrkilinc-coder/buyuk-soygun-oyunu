@@ -30,7 +30,7 @@ addEventListener("click",e=>{if(e.target?.closest?.("[data-fs]")){try{document.f
 // --- sağ alttaki bağlama göre tuş ipuçları ---
 const box=document.createElement("div");box.id="ekpc";box.hidden=!0;document.body.append(box);let last="";
 const rows=()=>{let P=d.player,c=P.car,r=[];if(gpOn)return[["Kol: Y bin/in · X etkileşim · Geri telefon",""]];
- if(c){r.push(["İn","F"]);if(P.seat===0){c.T.fly?r.push(["Yüksel / alçal","Boşluk / Shift"]):r.push(["El freni","Boşluk"]);r.push(["Korna","H"])}r.push(["Radyo","Q"])}
+ if(c){r.push(["İn","F"]);if(P.seat===0){c.T.fly?r.push(["Yüksel / alçal","Boşluk / Shift"]):r.push(["El freni","Boşluk"]);r.push(["Korna","H"])}else r.push(["Hızlan","H"]);EK.mgC&&r.push(["Ateş","Sol tık"],["Şoföre yer söyle","Z"]);c.cv==="heli"&&P.seat&&r.push(["Pilota yer söyle","Z"]);EK.gazTk(c)&&r.push(["Zehirli gaz","Z"]);r.push(["Radyo","Q"])}
  else{if(P.wp>0)r.push(["Nişan / ateş","Sağ / sol tık"],["Doldur","R"]);r.push(["Koş","Shift"],["Eğil","C"]);for(let b of EK.tb())/^Key/.test(b[2])&&r.push([b[0],b[2].slice(3)]);if(EK.canSurr())r.push([d.surr?"Vazgeç":"Teslim ol","G"])}
  r.push(["Telefon","Y"],["Bakış açısı","L"],["Bütün tuşlar","P"],["İpuçlarını gizle","F1"]);return r};
 setInterval(()=>{try{d.sens&&+localStorage.bs_sens!==d.sens&&(localStorage.bs_sens=d.sens);let on=hint&&pc()&&play()&&!d.jail&&!d.paused;box.hidden=!on;if(!on)return;let h=rows().map(r=>`<div>${r[0]}${r[1]?`<kbd>${r[1]}</kbd>`:""}</div>`).join("");h!==last&&(box.innerHTML=last=h);let v=document.getElementById("veh");box.style.bottom=v&&v.offsetHeight&&d.player.car?innerHeight-v.getBoundingClientRect().top+12+"px":""}catch(e){}},250);

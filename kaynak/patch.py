@@ -24,7 +24,7 @@ r('if(!t)return e?[["Ateş","fire","","big a"],["Nişan"','if(!t&&!i.gr&&!i.dead
 r('if(i.dead||d.over||Fe)return null;let e=(o,a)=>`<kbd>${o}</kbd> ${a}`;','if(i.dead||d.over||Fe)return null;let e=(o,a)=>`<kbd>${o}</kbd> ${a}`;if(!i.car&&!i.gr&&(i.chute||i.alt>4))return d.touch||(d.pr=e("Boşluk",i.chute?"Paraşütü bırak":"Paraşütü aç")),null;')
 r('["Paraşüt","Yüksekten atlayınca kendiliğinden açılır"]','["Paraşüt","Havadayken Paraşüt düğmesiyle aç, Bırak ile kes. Sol çubukla yönlendir. Unutursan yere yaklaşınca kendiliğinden açılır"]')
 r('["Paraşüt","Yüksekten düşerken kendiliğinden açılır"]','["Paraşüt","Havada Boşluk ile aç, yine Boşluk ile bırak. W A S D ile yönlendir. Açmazsan kendiliğinden açılır"]')
-ek=open('ek.js',encoding='utf8').read().strip()+';'+open('ek2.js',encoding='utf8').read().strip()+';'+open('ek3.js',encoding='utf8').read().strip()+';'+open('ek4.js',encoding='utf8').read().strip()+';'+open('ek5.js',encoding='utf8').read().strip()+';'+open('ek6.js',encoding='utf8').read().strip()+';'+open('ek7.js',encoding='utf8').read().strip()+';'+open('ek8.js',encoding='utf8').read().strip()+';'+open('ek9.js',encoding='utf8').read().strip()+';'+open('ek10.js',encoding='utf8').read().strip()+';'+open('ek11.js',encoding='utf8').read().strip()+';'+open('ek12.js',encoding='utf8').read().strip()+';'+open('ek13.js',encoding='utf8').read().strip()+';'+open('ek14.js',encoding='utf8').read().strip()+';'+open('ek15.js',encoding='utf8').read().strip()+';'+open('ek16.js',encoding='utf8').read().strip()+';'+open('ek17.js',encoding='utf8').read().strip()+';'+open('ek18.js',encoding='utf8').read().strip()+';'+open('ek19.js',encoding='utf8').read().strip()+';'+open('ek20.js',encoding='utf8').read().strip()+';'+open('ek21.js',encoding='utf8').read().strip()+';'+open('ek22.js',encoding='utf8').read().strip()+';'+open('ek23.js',encoding='utf8').read().strip()+';'+open('ek24.js',encoding='utf8').read().strip()+';'+open('ek25.js',encoding='utf8').read().strip()+';'+open('ek26.js',encoding='utf8').read().strip()+';'+open('ek27.js',encoding='utf8').read().strip()+';'+open('ek28.js',encoding='utf8').read().strip()
+ek=open('ek.js',encoding='utf8').read().strip()+';'+open('ek2.js',encoding='utf8').read().strip()+';'+open('ek3.js',encoding='utf8').read().strip()+';'+open('ek4.js',encoding='utf8').read().strip()+';'+open('ek5.js',encoding='utf8').read().strip()+';'+open('ek6.js',encoding='utf8').read().strip()+';'+open('ek7.js',encoding='utf8').read().strip()+';'+open('ek8.js',encoding='utf8').read().strip()+';'+open('ek9.js',encoding='utf8').read().strip()+';'+open('ek10.js',encoding='utf8').read().strip()+';'+open('ek11.js',encoding='utf8').read().strip()+';'+open('ek12.js',encoding='utf8').read().strip()+';'+open('ek13.js',encoding='utf8').read().strip()+';'+open('ek14.js',encoding='utf8').read().strip()+';'+open('ek15.js',encoding='utf8').read().strip()+';'+open('ek16.js',encoding='utf8').read().strip()+';'+open('ek17.js',encoding='utf8').read().strip()+';'+open('ek18.js',encoding='utf8').read().strip()+';'+open('ek19.js',encoding='utf8').read().strip()+';'+open('ek20.js',encoding='utf8').read().strip()+';'+open('ek21.js',encoding='utf8').read().strip()+';'+open('ek22.js',encoding='utf8').read().strip()+';'+open('ek23.js',encoding='utf8').read().strip()+';'+open('ek24.js',encoding='utf8').read().strip()+';'+open('ek25.js',encoding='utf8').read().strip()+';'+open('ek26.js',encoding='utf8').read().strip()+';'+open('ek27.js',encoding='utf8').read().strip()+';'+open('ek28.js',encoding='utf8').read().strip()+';'+open('ek29.js',encoding='utf8').read().strip()
 r('document.fonts?.ready;Pi("#new").onclick',ek+';window.EK=EK;document.fonts?.ready;Pi("#new").onclick')
 r('var cn=i=>{d.money=Math.max(0,d.money+i),','var cn=i=>{EK?.m(i),d.money=Math.max(0,d.money+i),')
 r('g:d.people.map(n=>[n.guns,n.ar,n.sup]),story:d.story})','g:d.people.map(n=>[n.guns,n.ar,n.sup]),story:d.story,ek:EK.dump()})')
@@ -220,7 +220,8 @@ r('function Yx(i){if(b1[i])return b1[i];let t=Df[i]','function Yx(i){if(b1[i])re
 r('this.car?.T.sh==="tank"&&!this.car.dead','(this.car?.T.sh==="tank"||this.car?.T.fort)&&!this.car.dead')
 r('if(i.car){let s=i.car;if(s===d.taxi)return;','if(i.car){let s=i.car;if(s===d.taxi)return;if(EK.cvOut?.(s))return;')
 r('t=(r,o)=>r.setTargetAtTime(o,i,.06)','t=(r,o)=>o-o===0&&r.setTargetAtTime(o,i,.06)')
-r('["Hızlan","tap","KeyH","c"],...s]','["Hızlan","tap","KeyH","c"],...n?[["Silah","wpn","","e"]]:[]]')
+r('["Hızlan","tap","KeyH","c"],...s]','["Hızlan","tap","KeyH","c"],...n?[["Silah","wpn","","e"]]:[],...EK.gazTk(t)?[["Zehir","tap","KeyZ","b"]]:[],...t.cv==="heli"?[["Git","tap","KeyZ","b"]]:[]]')
+r('...e&&n?[["Silah","wpn","","e"]]:[]]}','...e&&n?[["Silah","wpn","","e"]]:[],...EK.gazTk(t)?[["Zehir","tap","KeyZ","g"]]:[]]}')
 # köprü: korkuluk, halat ve çizgiler sahil caddesine taşmasın
 r('let q=_.pts[V],A0=_.pts[V+1];for(let u0 of[-8,8])','let q=_.pts[V],A0=_.pts[V+1];if(q[0]<ft[0].x1+6||A0[0]>ft[1].x-6)continue;for(let u0 of[-8,8])')
 r('of[[I,ft[0].x1],[L,ft[1].x]])','of[[I,ft[0].x1+10],[L,ft[1].x-10]])')
@@ -238,7 +239,7 @@ r('function f2(i,t,e,n){if(d.cheats.nocop)return;','function f2(i,t,e,n){if(d.ch
 r('function zn(i,t){d.cheats.nocop&&(i=0)','function zn(i,t){(d.cheats.nocop||i>0&&EK.temiz?.())&&(i=0)')
 # makineli tüfek oyuncuda
 r('let $=!e&&(it.r||it.l)&&t.wp&&!t.W.thr;','let $=!e&&!EK.mgC&&(it.r||it.l)&&t.wp&&!t.W.thr;')
-r('if(i.seat!==0)return[...e?','if(EK.mgC)return[["Ateş","fire","","big a"],["İn","tap","KeyF","d"]];if(i.seat!==0)return[...e?')
+r('if(i.seat!==0)return[...e?','if(EK.mgC)return[["Ateş","fire","","big a"],["İn","tap","KeyF","d"],["Git","tap","KeyZ","b"],["Hızlan","tap","KeyH","c"]];if(i.seat!==0)return[...e?')
 # iki elli silah boştayken de iki elle taşınır
 r('this.a.hold=l3(t,this.sup[t]))','this.a.hold=l3(t,this.sup[t]),this.a.iki=!!Xi[t].two)')
 r('play(t,e=1){let n=dl[t];','play(t,e=1){let n=dl[t];this.cn=t;')
@@ -278,4 +279,7 @@ r('h=Math.min(h,Math.max(.35,$.t-.25)),K0.cd=','h=EK.kam(l,p,Math.min(h,Math.max
 r('}else if(t==="cuff"){','}else if(t==="hazir"){this.arm("R",this.loc(-.235,.8,.0),e,c,l0(0,-1,0)),this.arm("L",this.loc(.235,.8,.0),e,c.clone().negate(),l0(0,-1,0)),this.curl("R",.5*e),this.curl("L",.5*e)}else if(t==="cuff"){')
 r('let h=e.car,u=ut(i.pos,h.pos);if(u<3.4','let h=e.car,u=ut(i.pos,h.pos);if(EK.yetis(i,h,u))return;if(u<3.4')
 r('o=s.p.clone().sub(r).normalize(),a=.012;','o=s.p.clone().sub(r).normalize(),a=i.T.fly?.003:.012;')
+r('(n.isPoints||n.isLine||n.isLine2)&&n.visible','(n.isPoints||n.isLine||n.isLine2||n.isSprite)&&n.visible')
+r('for(let l of d.peds){if(l===n||l.dead||','let kv=n&&(n.cvc||n===d.player&&n.car&&n.car.cv);for(let l of d.peds){if(l===n||l.dead||kv&&l.car&&l.car.cv||')
+r('for(let l of d.cars){if(l===n?.car)continue;let h=i.clone()','for(let l of d.cars){if(l===n?.car||kv&&l.cv)continue;let h=i.clone()')
 open('index.html','w',encoding='utf8',newline='').write(s)
