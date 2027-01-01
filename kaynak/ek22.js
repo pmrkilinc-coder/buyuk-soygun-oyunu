@@ -1,0 +1,38 @@
+// ek22.js — hedef ekranı: kuş bakışı nişangâh, herkes aynı noktaya ateş eder; makam aracını kendin sür
+(()=>{
+const H2=(a,b,c,e)=>Math.hypot(a-c,b-e),ang=(a,b)=>Math.atan2(b.x-a.x,b.z-a.z),K=()=>EK._k,B=()=>EK._b,RNG=260;
+let N=null,A=null,el=null,err=0;const ks={};
+const css=document.createElement("style");css.textContent=`#nis{position:fixed;inset:0;z-index:8;pointer-events:none;color:#c9ffd6;font:700 15px system-ui;text-shadow:0 1px 3px #000;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,18,8,.72));display:none}#nis.on{display:block}#nis svg{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px}#nis .u{position:absolute;top:calc(12px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:17px}#nis .u small{display:block;font-size:13px;opacity:.85;margin-top:2px}#nis button{pointer-events:auto;position:absolute;border:2px solid #ffffff66;border-radius:50%;color:#fff;font:800 16px system-ui;touch-action:manipulation}#nis .a{right:26px;bottom:34px;width:104px;height:104px;background:#c62828d9;font-size:20px}#nis .a:disabled{background:#555c}#nis .c{right:150px;bottom:34px;width:66px;height:66px;background:#101a20c9}#nis .z{right:44px;bottom:156px;width:66px;height:66px;background:#101a20c9;font-size:26px}body.nis #tk,body.nis #tt,body.nis #ektel,body.nis #ekfp{display:none!important}body.nis #hud,body.nis #ekpc{visibility:hidden}`;document.head.append(css);
+const ui=()=>{if(el)return;el=document.createElement("div");el.id="nis";el.innerHTML=`<div class="u"><b></b><small></small></div><svg viewBox="-75 -75 150 150" fill="none" stroke="#8dffa8" stroke-width="2"><circle r="46"/><circle r="3" fill="#ff4b3a" stroke="none"/><path d="M-70 0H-20M20 0H70M0 -70V-20M0 20V70"/><path d="M-60 -46V-60H-46M60 -46V-60H46M-60 46V60H-46M60 46V60H46" stroke-width="3"/></svg><button class="a">ATEŞ</button><button class="c">Çık</button><button class="z">±</button>`;document.body.append(el);
+ let on=(q,f)=>el.querySelector(q).addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();f()});on(".a",()=>fire());on(".c",()=>kapat());on(".z",()=>{N&&(N.zi=(N.zi+1)%3)})};
+const ZM=[78,46,128];
+const ac=()=>{let P=d.player;EK.popX();if(!B()?.X.own)return d.note("Önce baron olmalısın");if(P.dead||d.jail)return;if(!K().C.length)return d.note("Yanında konvoy yok. Önce konvoyunu çağır");ui();let p=Fl(),h=K0.yaw,t=EK._e?.tgt,q=t&&!t.dead?(t.car?t.car.pos:t.pos):{x:p.x+Math.sin(h)*35,z:p.z+Math.cos(h)*35};N={x:q.x,z:q.z,h,zi:0,z_:ZM[0],y:p.y,t:0};it.l=it.r=0;el.classList.add("on");document.body.classList.add("nis");J0.ui()};
+const kapat=()=>{if(!N)return;N=null;EK.nisOn=0;el.classList.remove("on");document.body.classList.remove("nis");it.l=it.r=0;for(let k in ks)ks[k]=0};
+const cmd={KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1};
+addEventListener("keydown",e=>{if(!N)return;if(e.code==="F11"||e.code==="F5")return;e.stopImmediatePropagation();e.preventDefault();if(cmd[e.code])ks[e.code]=1;else if(e.code==="Space"||e.code==="Enter")e.repeat||fire();else if(e.code==="KeyZ")N.zi=(N.zi+1)%3;else if(["KeyX","KeyF","KeyE","Escape","KeyO","Backspace"].includes(e.code))kapat()},!0);
+addEventListener("keyup",e=>{ks[e.code]=0},!0);
+addEventListener("mousedown",e=>{if(!N||d.touch||e.target?.closest?.("#nis button"))return;e.stopImmediatePropagation();e.preventDefault();e.button===0?fire():e.button===2&&kapat()},!0);
+addEventListener("wheel",e=>{if(N)N.zi=(N.zi+1)%3},{passive:!0});
+// bakış girdisi: fare / parmak nişangâhı kaydırır
+EK.look=q=>{if(!N)return;let k=N.z_*.0019;mv(q.x*k,q.y*k);q.x=q.y=0};
+const mv=(r,g)=>{let s=Math.sin(N.h),c=Math.cos(N.h);N.x+=-c*r-s*g;N.z+=s*r-c*g;let p=Fl(),D=H2(N.x,N.z,p.x,p.z);if(D>RNG){N.x=p.x+(N.x-p.x)/D*RNG;N.z=p.z+(N.z-p.z)/D*RNG}};
+EK.cam=dt=>{if(!N)return;let gy=Mt(N.x,N.z,N.y+60);N.y+=(gy-N.y)*Math.min(1,dt*6);N.z_+=(ZM[N.zi]-N.z_)*Math.min(1,dt*7);vt.position.set(N.x-Math.sin(N.h)*N.z_*.42,N.y+N.z_,N.z-Math.cos(N.h)*N.z_*.42);vt.lookAt(N.x,N.y,N.z);vt.fov=52;vt.updateProjectionMatrix();vt.updateMatrixWorld()};
+// ---------- toplu ateş ----------
+const hdf=()=>({dead:!1,gone:!1,car:null,pos:l0(A.q.x,A.q.y,A.q.z),eye:()=>l0(A.q.x+t0(-1.6,1.6),A.q.y+.9,A.q.z+t0(-1.6,1.6))});
+const fire=q=>{if(!q){if(!N||A)return;q={x:N.x,y:Mt(N.x,N.z,N.y+60),z:N.z}}A={q,t:5,own:new Map()};EK.hdf=hdf();J0.ui();d.hdfN=(d.hdfN||0)+1;let J=K().by("jet").filter(c=>c.fl&&c.crew[0]&&!c.crew[0].dead);J.forEach((c,i)=>{for(let k=0;k<3;k++)s4(i*.5+k*.7,()=>{c.dead||EK._t.strike(c,{x:q.x+(k?t0(-4,4):0),y:q.y,z:q.z+(k?t0(-4,4):0)},1)})});
+ d.note(J.length?"🎯 Ateş serbest! Jetler ve herkes hedefe":"🎯 Ateş serbest! Herkes hedefe");d.noise={x:q.x,z:q.z,t:3}};
+const GN={dmg:24,range:330,k:1};
+const at=(p,dt)=>{if(!A)return;let q=A.q,W=p.W;if(!p.wp||W.melee||W.thr){let k=[4,2,3,1].find(k=>p.guns[k]);if(!k)return;p.equip(k);W=p.W}p.crouch=!1;p.move(dt,0,ang(p.pos,q));p.aiming=!0;p.a.pose=W.two?"aim2":"aim";let e=p.eye(),v=EK.hdf.eye().sub(e).normalize();p.a.dir.copy(v);if(Math.abs(Ve(p.h,ang(p.pos,q)))<.35&&!EK._t.ally(e,v,H2(e.x,e.z,q.x,q.z))){p.guns[p.wp].r<60&&(p.guns[p.wp].r=300);p.fire(v,e)}};
+const men=()=>{let p=Fl(),L=[];for(let c of K().C)for(let m of c.crew)m.car||L.push(m);L.push(...EK._t.T.filter(t=>!t.rope),...[...B().GD,...B().MN].filter(m=>!m.car&&ut(m.pos,A.q)<150));let m=d.mate;m&&!m.car&&!m.swim&&L.push(m);return L.filter(m=>!m.dead&&!m.gone&&!(m.down>0))};
+const salvo=dt=>{A.t-=dt;if(A.t<=0||d.jail){for(let[p,o]of A.own){p.task===at&&(p.task=o);p.aiming=!1;p.a.pose=null}A=null;EK.hdf=null;return}
+ for(let p of men()){A.own.has(p)||A.own.set(p,p===d.mate?p.task:null);p.task=at}
+ for(let c of K().by("heli")){if(!c.crew[0]||c.ap)continue;c.h+=w0(Ve(c.h,ang(c.pos,A.q)),-dt*1.4,dt*1.4);if((c.hg=(c.hg||t0(0,.12))-dt)<0){c.hg=.13;let s=c.local((c.hs=-(c.hs||1))*.95,.5,2.4),v=EK.hdf.eye().sub(s).normalize();E9(s,v,c.crew[0],GN,s);Zt.muzzle(s,v);c.hs>0&&J0.gun(c.pos,.55)}}};
+const MN0=()=>K().C.length?[["🎯 Jet ateşi",`Hedef ekranı açılır: nişangâhı götür, ATEŞ de, herkes oraya ateş etsin`,ac]]:[];EK.nisRows=MN0;
+// ---------- makam aracını kendin sür ----------
+EK.sur=()=>{EK.popX();let L=K().by("lim")[0],P=d.player;if(!L||P.dead)return;if(P.car!==L&&ut(P.pos,L.pos)>12)return d.note("Önce makam aracının yanına git");let s=L.seats[0];K().dur();if(s&&s!==P){s.exit(!0);s.cvs=1;if(!L.seats[1])s.enter(L,1)}P.car&&P.exit(!0);if(!P.enter(L,0))return d.note("Direksiyon boş değil");K0.yaw=L.h;K0.d=L.T.L*1.35+1.6;L.script=null;L.pk=null;L.brk=0;d.lastCar=L;d.note("🚘 Direksiyon sende. Bütün korumalar peşinde");J0.ok()};
+const surT=()=>{let L=K().by("lim")[0];if(!L)return;let me=d.player.car===L&&d.player.seat===0;if(me){L.script&&(L.script=null);for(let c of K().C)c.pk&&!EK.evde(d.player.pos)&&(c.pk=null)}else if(!L.script)L.script=K().drive};
+const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player)return;try{surT();if(A)salvo(dt);if(N){let P=d.player;if(P.dead||d.jail||d.over||!K().C.length)return kapat();EK.nisOn=1;N.t+=dt;let j=d.joy||{},v=N.z_*.75*dt;mv(((ks.KeyD||ks.ArrowRight?1:0)-(ks.KeyA||ks.ArrowLeft?1:0)+(j.x||0))*v,-((ks.KeyW||ks.ArrowUp?1:0)-(ks.KeyS||ks.ArrowDown?1:0)+(j.y||0))*v);
+   if((N.u=(N.u||0)-dt)<0){N.u=.2;let J=K().by("jet").length,h=K().by("heli").length;el.querySelector("b").textContent=A?"ATEŞ EDİLİYOR":"HEDEF EKRANI";el.querySelector("small").textContent=`${Math.round(H2(N.x,N.z,Fl().x,Fl().z))} m · ${J} jet · ${h} helikopter · ${men.length,K().C.length} birlik${d.touch?"":" · Sol tık: ateş · Z: yakınlaş · X: çık"}`;el.querySelector(".a").disabled=!!A}}
+ }catch(e){err++<3&&console.error("ek22",e)}};
+EK._n={ac,kapat,fire,get N(){return N},get A(){return A}};
+})();
