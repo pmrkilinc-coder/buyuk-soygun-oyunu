@@ -79,7 +79,6 @@ const S6={id:"g6",n:"Son Masa",c:"tra",a:[1,1],need:0,rw:5e5,ok:()=>ok("g5"),d:"
  yield Tt(o4,"Dükkâna gel evlat. Bu sefer çayı ben koydum.");
  yield Tt(qn,"Geliyorum usta. Bu sefer borçsuz.")}};
 EK._sd.add([S1,S2,S3,S4,S5,S6]);
-const LS=[S1,S2,S3,S4,S5,S6],D0=EK.done;EK.done=e=>{D0(e);let k=LS.findIndex(m=>m.id===e.side);if(k<0)return;let n=LS[k+1];if(n)s4(5,()=>d.note(`Gölge ${k+1}/6 bitti. Sıradaki görev: ${n.n} (${n.city})`));else s4(5,()=>{d.title?.("GÖLGE","Hikâyenin üçüncü perdesi tamamlandı");d.note("👑 Artık karşında kimse kalmadı")})};
-let hi_=0;const T0=EK.tick;EK.tick=dt=>{T0(dt);if(hi_||!d.on||d.mis||!B()?.X.own||!EK.S)return;if(ok("g1")){hi_=1;return}if((EK._g1t=(EK._g1t||0)+dt)>25){hi_=1;d.note(`📖 Yeni hikâye: Gölge. İlk görev “${S1.n}” ${S1.city} haritasında`)}};
+const LS=[S1,S2,S3,S4,S5,S6],D0=EK.done;EK.done=e=>{D0(e);let k=LS.findIndex(m=>m.id===e.side);if(k<0)return;if(k===5)s4(5,()=>{d.title?.("GÖLGE","Bütün hikâye tamamlandı");d.note("👑 Artık karşında kimse kalmadı")})};
 EK._h={LS};
 })();

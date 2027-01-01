@@ -72,24 +72,36 @@ const SIDE=[
  d.wanted<2&&zn(2,Pt().pos);
  yield Cl()}}];
 for(let M of SIDE){let c=ft.find(o=>o.id===M.c);M.p=qi(M.c,Math.min(M.a[0],c.nx-1),Math.min(M.a[1],c.nz-2),.5,1);M.city=c.n.split(" —")[0]}
-const open=()=>SIDE.filter(M=>d.prog>=M.need&&!M.hid&&(!M.ok||M.ok())),done=M=>!!S().side?.[M.id],pay=M=>done(M)?Math.round(M.rw*.25):M.rw;
-const start=(M,rw)=>{if(d.mis)return;let e={i:-1,m:{...M,rw},ents:[],t0:d.t,tt:0,side:M.id};e.it=e.m.run(e);d.mis=e;d.way=null;d.title(M.n,"Yan görev");J0.ok();Ul(e)};
-let retry=null,beacon=null;
+const done=M=>!!S().side?.[M.id],pay=M=>done(M)?Math.round(M.rw*.25):M.rw;
+// tek hikâye zinciri: eski yan görevler, malikane, bölgeler ve Gölge ana göreve bağlı sırayla gelir
+const SR="m0 oto m1 kurye m2 m3 tanik m4 m5 atlayis m6 depo m7 takip m8 m9 malikane b_ista tac g1 b_istb g2 b_ank g3 b_izm g4 b_kap b_ant g5 b_mar b_tra".split(" ");
+let ZN=null;
+const zin=()=>{if(!ZN||ZN.say!==SIDE.length){let g6=SIDE.find(M=>M.id==="g6"),L=SR.map(k=>/^m\d/.test(k)?{k,i:+k.slice(1),m:v9[+k.slice(1)]}:{k,M:SIDE.find(M=>M.id===k)}).filter(o=>o.m||o.M);
+  for(let M of SIDE)M!==g6&&!L.some(o=>o.M===M)&&L.push({k:M.id,M});g6&&L.push({k:"g6",M:g6});
+  L.forEach((o,j)=>{let m=o.m||o.M;o.no=j+1;o.n=m.n;o.rw=m.rw;o.city=o.M?o.M.city:"";o.at=o.m?()=>o.m.at():()=>o.M.p;
+   o.sor=o.k==="tac";Object.defineProperty(o,"ok",{get:()=>{let X=EK._b?.X;return o.m?d.prog>o.i:!!EK.S?.side?.[o.k]||o.k==="malikane"&&!!X?.own||o.k.startsWith("b_")&&!!X?.terr?.[o.k.slice(2)]}})});
+  for(let o of L)if(o.m){let p=o.at(),c=ft.slice().sort((a,b)=>Math.hypot(a.cx-p.x,a.cz-p.z)-Math.hypot(b.cx-p.x,b.cz-p.z))[0];o.city=c.n.split(" —")[0]}
+  L.say=SIDE.length;ZN=L}return ZN};
+const sira=()=>{let o=zin().find(o=>!o.ok);return o&&(!o.M||!o.M.ok||o.M.ok())?o:null};
+const gno=k=>zin().find(o=>o.k===k)?.no||"";
+const gbas=o=>{if(o.m)$v(o.i);else start(o.M,pay(o.M))};
+Object.assign(EK,{zin,sira,gno,gbas});
+const start=(M,rw)=>{if(d.mis)return;let e={i:-1,m:{...M,rw},ents:[],t0:d.t,tt:0,side:M.id};e.it=e.m.run(e);d.mis=e;d.way=null;d.title(M.n,`Görev ${gno(M.id)}`);J0.ok();Ul(e)};
+let retry=null;
 EK._sd={SIDE,flee,start:M=>start(M,pay(M)),add:L=>{for(let M of L){let c=ft.find(o=>o.id===M.c);M.p=qi(M.c,Math.min(M.a[0],c.nx-1),Math.min(M.a[1],c.nz-2),.5,1);M.city=c.n.split(" —")[0];SIDE.push(M)}}};
-EK.done=e=>{let s=S(),T=d.t-e.t0,key=e.side||"m"+e.i;s.mt??={};let b=s.mt[key];(!b||T<b)&&(s.mt[key]=Math.round(T));e.side&&((s.side??={})[e.side]=1);retry=null;d.title("Görev tamamlandı",`+${ks(e.m.rw)}  ·  ${EK.fmt(T)}${b&&T<b?"  ·  yeni rekor":""}`)};
+EK.done=e=>{let s=S(),T=d.t-e.t0,key=e.side||"m"+e.i;s4(5,()=>{let o=sira();o&&!d.mis&&d.note(`Sıradaki görev ${o.no}/${zin().length}: ${o.n} (${o.city})`)});s.mt??={};let b=s.mt[key];(!b||T<b)&&(s.mt[key]=Math.round(T));e.side&&((s.side??={})[e.side]=1);retry=null;d.title("Görev tamamlandı",`+${ks(e.m.rw)}  ·  ${EK.fmt(T)}${b&&T<b?"  ·  yeni rekor":""}`)};
 EK.fail=e=>{retry={e,until:d.t+35}};
 EK.dist=()=>{let q=d.dest;if(!q||!d.mis)return"";let D=ut(Fl(),q);return D<15?"":D<1e3?`  ·  ${Math.round(D/10)*10} m`:`  ·  ${(D/1e3).toFixed(1)} km`};
 const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player)return;let P=Pt(),pos=Fl(),free=!d.mis&&!EK.busy();
  if(retry){if(d.mis||d.t>retry.until)retry=null;else if(free&&!d.over&&!P.dead&&!d.wanted){let e=retry.e;d.ctx=["Görevi yeniden dene: "+e.m.n,()=>{retry=null;if(e.side)start(SIDE.find(M=>M.id===e.side),e.m.rw);else{$v(e.i);d.mis&&(d.mis.m=e.m)}}]}}
- beacon||(beacon=new L0(new Rt(1.5,1.5,.7,24,1,!0),new Nt({color:3842303,transparent:!0,opacity:.55,side:ge,depthWrite:!1})),N0.add(beacon));
- let near=null,bd=260;if(free)for(let M of open()){let D=ut(M.p,pos);D<bd&&(bd=D,near=M)}
- beacon.visible=!!near;if(near){beacon.position.set(near.p.x,Mt(near.p.x,near.p.z)+.45,near.p.z);beacon.rotation.y=d.t;beacon.scale.y=1+Math.sin(d.t*3)*.25;
-  if(bd<4&&!retry&&!d.wanted&&!d.over&&!P.dead&&(!P.car||P.car.speed<3))d.ctx=[`Yan görev: ${near.n} (${ks(pay(near))})`,()=>start(near,pay(near))]}};
-const M0=EK.mm;EK.mm=(s,r)=>{M0(s,r);if(!d.mis&&!EK.busy())for(let M of open())s(M.p,r(done(M)?"#6f86a8":"#3aa0ff",done(M)?5:7))};
-const B0=EK.big;EK.big=$=>{B0($);for(let M of open())$(M.p,done(M)?"#6f86a8":"#3aa0ff",7)};
+ let o=free&&d.mk&&sira();
+ if(o){if(!S().zn){S().zn=1;if(d.prog>0)d.note(`Artık yan görev yok, hepsi ana hikâyede. Sıradaki: ${o.no}/${zin().length} ${o.n} (${o.city})`)}
+  if(o.sor&&!retry&&!d.wanted&&!d.over&&!P.dead&&ut(d.mk.p,pos)<4&&(!P.car||P.car.speed<3))d.ctx=[`Görevi başlat: ${o.n} (${ks(o.rw)})`,()=>gbas(o)]}};
 const K0_=_9.kariyer;_9.kariyer=(i,root)=>{K0_(i,root);let s=S(),t=k=>s.mt?.[k]?EK.fmt(s.mt[k]):"—";
- i.insertAdjacentHTML("beforeend",`<h3>Yan görevler</h3><p>Haritadaki mavi noktalar. Hikâye ilerledikçe yenileri açılır; tamamlanan görev %25 ödülle yeniden oynanır.</p><div class="tb"><table><tr><th>Görev</th><th>Şehir</th><th>Ödül</th><th>Durum</th><th>En iyi süre</th></tr>${SIDE.filter(M=>!M.hid).map(M=>`<tr><td>${d.prog>=M.need&&(!M.ok||M.ok())?M.n:"Kilitli"}</td><td>${M.city}</td><td>${ks(M.rw)}</td><td style="color:inherit">${d.prog<M.need?`Hikâyede ${M.need}. görevden sonra`:M.ok&&!M.ok()?"Önce Malikane Baskını":done(M)?"Tamamlandı":"Açık"}</td><td>${t(M.id)}</td></tr>`).join("")}</table></div><div class="rows">${open().map(M=>`<button class="row" data-w="${M.id}"><span>Haritada işaretle: ${M.n}</span><b>${M.city}</b></button>`).join("")}</div><h3>Hikâye süreleri</h3><p>${v9.map((m,k)=>s.mt?.["m"+k]?`${k+1}. ${m.n}: ${t("m"+k)}`:"").filter(Boolean).join(" · ")||"Henüz kayıtlı süre yok."}</p>`);
- i.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{let M=SIDE.find(o=>o.id===b.dataset.w);d.way={x:M.p.x,z:M.p.z};hn();d.note(`${M.n} haritada işaretlendi`)})};
+ let L=zin(),cur=L.find(o=>!o.ok),can=o=>o.ok&&(!o.M||!o.M.ok||o.M.ok());
+ i.insertAdjacentHTML("beforeend",`<h3>Görevler</h3><p>${cur?`Sıradaki görev sarı halkada: <b>${cur.no}. ${cur.n}</b> (${cur.city}), ödül ${ks(cur.rw)}.`:"Bütün hikâye tamamlandı."} Biten görevlere dokunarak %25 ödülle yeniden oynayabilirsin.</p><div class="rows" id="gzin">${L.map(o=>`<button class="row" data-g="${o.k}"${can(o)||o===cur?"":" disabled"}${o===cur?' style="outline:2px solid #ffb400"':""}><span>${o.no}. ${o.ok||o===cur?o.n:"Kilitli"}<br><small>${o.city}${s.mt?.[o.k]?` · en iyi ${t(o.k)}`:""}</small></span><b>${o===cur?"Sıradaki":o.ok?"✓ "+ks(o.rw*.25):""}</b></button>`).join("")}</div>`);
+ i.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{let o=L.find(o=>o.k===b.dataset.g);if(!o.ok){let p=o.at();d.way={x:p.x,z:p.z};hn();return d.note(`${o.n} haritada işaretlendi`)}
+  if(d.mis||EK.busy()||d.wanted||d.over||d.player.dead)return d.note("Şu an başlatılamaz");let at=o.at();hn();gbas(o);if(d.mis){o.m&&(d.mis.m={...d.mis.m,rw:Math.round(o.rw*.25)});d.way={x:at.x,z:at.z}}})};
 const sv=l0(),fw=l0();
 EK.gfx=o=>{let P=Pt(),c=P?.car,sp=c&&c.seats[0]===P&&!c.T.fly?w0((c.speed-24)/36,0,1):0;o.spd.value+=(sp-o.spd.value)*.06;o.fx.value=d.quality>(v1?1:0)&&!d.safe?1:0;
  let el=Kt.domElement;o.px.value[0]=1/el.width;o.px.value[1]=1/el.height;
