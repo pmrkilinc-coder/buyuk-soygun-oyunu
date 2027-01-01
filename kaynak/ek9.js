@@ -20,7 +20,7 @@ const atm=()=>{let P=d.player;if(P.car||d.ctx)return;for(let a of ATM){if(Math.a
 // --- lüks villa güvenliği ---
 const VG=[];
 const villa=()=>{let P=d.player;for(let t of EK._z.bn()){let b=t.b;if(b.type!=="ev_"||b.apt||(b.fl||1)>2||b.seed%5||!b.broken||b.vg)continue;if(ut(b.door,P.pos)>14)continue;b.vg=1;let[n,s]=xs[b.f];d.note("🏛️ Lüks villa! İçeriden biri bağırdı: GÜVENLİİİK!");
-  for(let k of[-1,1]){let x=b.door.x+n*7+s*k*5,z=b.door.z+s*7-n*k*5,m=new Ue(Lt(n4),x,z,{k:"gang",hp:140,acc:.55});m.keep=!0;m.name="Güvenlik";m.label="güvenliği";m.give(k>0?2:1,200);m.st="fight";m.foe=P;m.task=null;m.vg=b;m.say&&m.say(k>0?"Dur! Silahını bırak!":"Güvenlik! Kıpırdama!");VG.push(m)}}
+  for(let k of[-1,1]){let x=b.door.x+n*7+s*k*5,z=b.door.z+s*7-n*k*5,m=new Ue(Lt(n4.filter(t=>t[0]!=="F")),x,z,{k:"gang",hp:140,acc:.55});m.keep=!0;m.name="Güvenlik";m.label="güvenliği";m.give(k>0?2:1,200);m.st="fight";m.foe=P;m.task=null;m.vg=b;m.say&&m.say(k>0?"Dur! Silahını bırak!":"Güvenlik! Kıpırdama!");VG.push(m)}}
  for(let i=VG.length;i--;){let m=VG[i];if(m.dead){VG.splice(i,1);let c=Math.round(t0(2500,6000));cn(c);d.note("Güvenliğin üstünden "+TL(c)+" ve kasa anahtarı çıktı");if(!VG.some(q=>q.vg===m.vg)){let v=Math.round(t0(15e3,4e4));cn(v);d.note("🏛️ Villa kasası boşaltıldı: "+TL(v))}}else if(ut(m.pos,P.pos)>160){m.remove();VG.splice(i,1)}}};
 // --- sokak yarışı ---
 let RC=null,ring=null;
