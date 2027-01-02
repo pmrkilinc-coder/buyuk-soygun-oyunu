@@ -1,7 +1,7 @@
 var EK=(()=>{
 const fresh=()=>({t:0,walk:0,drive:0,air:0,top:0,jump:0,earn:0,dead:0,bust:0,fare:0,fareN:0,best:0,race:{},pk:[],car:null,fit:[0,0],kills:0,sold:0});
 let S=fresh(),job=null,race=null,pks=null,ring=null,lp=null,lo=null,lc=null,myCar=null,streak=0,nextT=0;
-const FITS=[["Male_Adult_07","Male_Adult_02","Male_Adult_10","Business_Male_02","Male_Adult_05"],["Male_Adult_08","Male_Adult_03","Male_Adult_14","Business_Male_04","Male_Adult_10"]],FITN=["Deri ceket","Günlük","Spor","Takım elbise","İş kıyafeti"];
+const FITS=[["Male_Adult_07","Male_Adult_02","Male_Adult_10","Business_Kerem","Male_Adult_05"],["Male_Adult_08","Male_Adult_03","Male_Adult_14","Business_Baran","Male_Adult_10"]],FITN=["Deri ceket","Günlük","Spor","Takım elbise","İş kıyafeti"];
 const MED=[["Altın",12e3,"#ffd23c"],["Gümüş",6e3,"#cfd6dc"],["Bronz",2500,"#c98a4b"]];
 const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`,km=m=>(m/1e3).toLocaleString("tr-TR",{maximumFractionDigits:1})+" km";
 const RACES=ft.map(c=>{let a=[1,c.nx-1],b=[1,c.nz-1],P=(k,j)=>({x:c.x+k*tt,z:c.z+j*tt}),lap=[P(a[1],b[0]),P(a[1],b[1]),P(a[0],b[1]),P(a[0],b[0])],per=2*((a[1]-a[0])+(b[1]-b[0]))*tt,laps=w0(Math.round(1300/per),2,4),pts=[];for(let l=0;l<laps;l++)pts.push(...lap);let len=per*laps;let g=len/24+pts.length*2.6;return{id:c.id,n:c.n.split(" —")[1]?"İstanbul"+c.n.split(" —")[1]:c.n,start:P(a[0],b[0]),pts,per:lap.length,laps,len,tm:[g,g*1.25,g*1.6]}});

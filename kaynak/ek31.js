@@ -95,7 +95,7 @@ const onB=(p,y=-9)=>{if(!Y||Math.abs(p.x-Y.x)>36||Math.abs(p.z-Y.z)>36||p.y<.2)r
 // ---------- deniz: derinlik, otomatik rota ----------
 const deep=(x,z,h)=>{let s=Math.sin(h),c=Math.cos(h);for(let[a,b]of[[0,35],[0,-34],[4,24],[-4,24],[7,8],[-7,8],[7,-14],[-7,-14],[6,-31],[-6,-31]])if(c2(x+a*c+b*s,z-a*s+b*c)>-1.1)return 0;return 1};
 const clear=(h,R)=>{let s=Math.sin(h),c=Math.cos(h),r=0;for(let k=36;k<=R;k+=12){for(let w of[-9,0,9])if(c2(Y.x+s*k+c*w,Y.z+c*k-s*w)>-1.4)return r;r=k}return r};
-const LIM=()=>[t3-1300,t3+(ze-1)*Ci+1300,e3-1300,e3+(Zn-1)*Ci+1300];
+const LIM=()=>[-3e5,3e5,-3e5,3e5];
 const capt=dt=>{let T=AU.t,D=T?H2(T.x,T.z,Y.x,Y.z):1e9;if(T&&(D<55||AU.end)){AU=null;d.note("Kaptan: Vardık efendim, demir atıyoruz.");return[0,0]}if((AU.s-=dt)<0){AU.s=.6;let want=T?Math.atan2(T.x-Y.x,T.z-Y.z):AU.h??Y.h,b=-1e9,bh=Y.h,bc=0;for(let k=0;k<=12;k++)for(let s of k?[1,-1]:[1]){let h=want+s*k*.26,c=clear(h,T?Math.min(240,D+10):240),v=Math.min(c,200)*1.2-k*13-Math.abs(Ve(Y.h,h))*9;if(c<48)v-=400;if(v>b){b=v;bh=h;bc=c}}AU.b=bh;AU.c=bc;if(!T)AU.h=bh;
   if(AU.p&&H2(AU.p.x,AU.p.z,Y.x,Y.z)<2.5){if(++AU.n>26){AU=null;d.note("Kaptan: Buradan öteye su sığ, daha yaklaşamıyoruz efendim.");return[0,0]}}else{AU.n=0;AU.p={x:Y.x,z:Y.z}}}
  let e=Ve(Y.h,AU.b),ah=clear(Y.h,120);return[Math.abs(e)>1.1&&ah<110?-.45:w0(ah/110,.25,1)*(T&&D<160?.4:.8),w0(e*1.8,-1,1)]};
