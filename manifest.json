@@ -1,0 +1,1 @@
+{"name":"Büyük Soygun","short_name":"Büyük Soygun","lang":"tr","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"background_color":"#0b1418","theme_color":"#0b1418","icons":[{"src":"simge-180.png","sizes":"180x180","type":"image/png"},{"src":"simge-512.png","sizes":"512x512","type":"image/png","purpose":"any"}]}
