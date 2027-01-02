@@ -292,4 +292,6 @@ r('function s9(i,t,e,n,s){if(i.T.fly||i.T.sh==="tank"||i.dead)return;let r=i.bod
 r('function Af(i){i.defD=0,i.body.traverse(t=>{t.userData.dn&&(t.userData.dn=0,t.geometry.computeVertexNormals())})}','function Af(i){i.defD=0}')
 r('}}else d.mk=null;return}','}}else d.mk=null;return}EK.mEnd=d.t;')
 r('d.way&&ut(d.way,n)<14&&(d.way=null)','d.way&&ut(d.way,n)<14&&!EK.isrt?.()&&(d.way=null)')
+r('function Lf(){EK.bust()||','function Lf(){if(EK.korur?.()){d.cuff=0;return}EK.bust()||')
+r('if(l.dead||l.gone||l.k==="hero"||l.inTrunk)continue;let h=l.st===','if(l.dead||l.gone||l.k==="hero"||l.k==="npc"||l.cvc||l.fol||l.inTrunk)continue;let h=l.st===')
 open('index.html','w',encoding='utf8',newline='').write(s)

@@ -32,21 +32,28 @@ EK.foe=(o,c)=>{if(o===tgt)return!0;if(!B().X.own||!O.iz||pal(o)||!inn(o.pos)||d.
 if(O.iz===void 0)O.iz=1;
 const wait=(c,dt)=>{if(B().fight(c,dt,48))return;c.move(dt,0,c.h)};
 const hunt=(c,dt)=>{if(!tgt||tgt.dead||tgt.gone){c.task=null;return}if(B().fight(c,dt,34))return;c.move(dt,6.2,ang(c.pos,tgt.pos))};
+// araçlara dönüş: herkes kendi koltuğuna, boştakiler yakındaki cipin boş yerine
+if(O.m==="arac")O.m="nobet";let bindi=0,atla=0;EK.arac=()=>O.m==="arac";
+const yerBul=p=>{let c=p.cvc;if(c)return c.dead?null:[c,p.cvs];let b=null,bd=90;for(let v of EK._k?.C||[]){if(v.T.fly||v.dead||v.mg||v.cv!=="koruma"&&v.cv!=="pol")continue;let D=ut(v.pos,p.pos);if(D>=bd)continue;let k=[1,2,3].find(q=>q<v.seats.length&&!v.seats[q]&&!v.crew.some(o=>o.cvs===q&&!o.dead));if(k!==void 0){bd=D;b=[v,k]}}return b};
+const bin=(p,dt)=>{if(p.car)return;let y=yerBul(p);if(!y)return wait(p,dt);let[c,k]=y,D=ut(p.pos,c.pos);p.aiming=!1;p.a.pose=null;if(c.seats[k])return wait(p,dt);p.bnT=(p.bnT||0)+dt;if(D<3.3||p.bnT>5||D>60){p.bnT=0;p.down=p.fall=p.busy=0;p.enter(c,k)}else p.move(dt,6,ang(p.pos,c.pos))};EK.aracBin=bin;
+const aracEmir=()=>{let on=O.m==="arac";if(!on&&!(EK._k?.C||[]).some(c=>!c.T.fly&&!c.dead)){EK.popX();return d.note("Yakında konvoy aracı yok. Önce konvoyu çağır")}set(on?"nobet":"arac",on?"Korumalar araçlardan iniyor":"Korumalar araçlara dönüyor")();atla=!on&&d.player.car?1:0;bindi=0;for(let c of all())c.bnT=0};EK.aracEmir=aracEmir;
+const aracRow=()=>[O.m==="arac"?"🚙 Araçlardan inin":"🚙 Araçlara dönün",O.m==="arac"?"Korumalar inip yine yanına gelir":"Herkes konvoy araçlarına biner, sen emir verene kadar inmez",aracEmir];
 const say=t=>{let P=d.player,g=all().filter(c=>!c.car).sort((a,b)=>ut(a.pos,P.pos)-ut(b.pos,P.pos))[0];g&&ut(g.pos,P.pos)<60&&g.say(t)};
 const set=(m,t)=>()=>{EK.popX();O.m=m;tgt=null;O.f=1;sv();d.note(t);say(Lt(["Emredersiniz.","Başüstüne reis.","Anlaşıldı."]))};
 const aimT=()=>{let P=d.player,e=vt.position,v=vt.getWorldDirection(l0()),b=null,bs=.22;for(let o of d.peds){if(o.dead||o.car||pal(o))continue;let x=o.pos.x-e.x,y=o.pos.y+1-e.y,z=o.pos.z-e.z,L=Math.hypot(x,y,z);if(ut(o.pos,P.pos)>70)continue;let a=Math.acos(w0((x*v.x+y*v.y+z*v.z)/L,-1,1));a<bs&&(bs=a,b=o)}return b};
-EK.emir=()=>{if(!B().X.own)return d.note("Önce malikaneyi al: Telefon → Baronluk");let t=aimT(),K={oto:"yalnız sana açılır",acik:"açık kalır",kilit:"kilitli"};EK.pop("Korumalara emir",`Şu an: ${{nobet:"nöbetteler",takip:"peşindeler",bekle:"bekliyorlar"}[O.m]} · ${O.f?"ateş serbest":"ateş kesildi"}`,[
- ["Nöbet tutun","Malikane korumaları yerlerine döner",set("nobet","Korumalar nöbet yerlerine dönüyor")],["Peşimden gelin","Malikane korumaları da seninle gelir",set("takip","Korumalar peşinde")],["Burada bekleyin","Herkes olduğu yerde kalır",set("bekle","Korumalar olduğu yerde bekliyor")],
+EK.emir=()=>{if(!B().X.own)return d.note("Önce malikaneyi al: Telefon → Baronluk");let t=aimT(),K={oto:"yalnız sana açılır",acik:"açık kalır",kilit:"kilitli"};EK.pop("Korumalara emir",`Şu an: ${{nobet:"nöbetteler",takip:"peşindeler",bekle:"bekliyorlar",arac:"araçlardalar"}[O.m]} · ${O.f?"ateş serbest":"ateş kesildi"}`,[
+ aracRow(),["Nöbet tutun","Malikane korumaları yerlerine döner",set("nobet","Korumalar nöbet yerlerine dönüyor")],["Peşimden gelin","Malikane korumaları da seninle gelir",set("takip","Korumalar peşinde")],["Burada bekleyin","Herkes olduğu yerde kalır",set("bekle","Korumalar olduğu yerde bekliyor")],
  [t?"Baktığım kişiye saldırın":"Saldırı: önce birine bak","Ekranın ortasındaki kişi hedef olur",()=>{EK.popX();if(!t)return d.note("Önce hedefe doğru bak, sonra emir ver");tgt=t;O.f=1;d.note("Korumalar hedefe saldırıyor");say("Hedef alındı!")}],
  [O.f?"Ateşi kesin":"Ateş serbest",O.f?"Kimse ateş etmez":"Düşmana yine ateş ederler",()=>{EK.popX();O.f=O.f?0:1;tgt=null;sv();d.note(O.f?"Ateş serbest":"Ateş kesildi")}],
  [`İzinsiz girene: ${O.iz?"ateş edilir":"karışılmaz"}`,"Değiştir",()=>{O.iz=O.iz?0:1;sv();EK.emir()}],[`Bahçe kapısı: ${K[O.k]}`,"Değiştir",()=>{O.k={oto:"acik",acik:"kilit",kilit:"oto"}[O.k];sv();EK.emir()}]])};
 addEventListener("keydown",e=>{e.code==="KeyI"&&d.on&&!Fe&&!d.popOn&&!e.repeat&&!d.player?.dead&&!d.jail&&EK.emir()});
 document.querySelector("#new")?.addEventListener("click",()=>{Object.assign(O,{m:"nobet",f:1,k:"oto",iz:1});tgt=null;sv()});
+const NR=()=>{let R=EK.nisRows;EK.nisRows=()=>{let r=R();(EK._k?.C||[]).some(c=>!c.T.fly)&&r.push(aracRow());return r}};setTimeout(NR);
 const TB=EK.tb;EK.tb=()=>{let r=TB();!d.touch&&B()?.X.own&&all().length&&r.push(["Emir ver","tap","KeyI","h"]);return r};
 const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player||!B()?.S?.R)return;try{let S=B().S,P=d.player;if(!D.length){door(-25.75,4.2,2.6,1).dir=-1;door(3.15,1.5,2.88,0).dir=1}
  doors(dt);EK.nofire=!O.f;if(tgt&&(tgt.dead||tgt.gone||ut(tgt.pos,P.pos)>130)){tgt.dead&&d.note("Hedef etkisiz");tgt=null}if(!B().X.own)return;
- let G=B().GD,i=0;for(let c of G){if(c.dead||c.gone)continue;c.ix=[-1.4,1.4,-2.3,2.3,-3.1,3.1,-4,4][i++%8];c.fol=O.m==="takip"?1:0;c.task=tgt?hunt:O.m==="takip"?B().follow:O.m==="bekle"?wait:B().guard}
- for(let c of[...B().MN,...(EK._k?.C||[]).flatMap(k=>k.crew)])if(!c.car&&!c.dead&&!P.car&&c.task===B().follow){if(tgt)c.task=hunt;else if(O.m==="bekle")c.task=wait}
+ {let R=!!P.car;if(O.m==="arac"&&bindi&&!R){if(atla)atla=0;else O.m="nobet"}bindi=R}let G=B().GD,i=0;for(let c of G){if(c.dead||c.gone)continue;c.ix=[-1.4,1.4,-2.3,2.3,-3.1,3.1,-4,4][i++%8];c.fol=O.m==="takip"?1:0;c.task=tgt?hunt:O.m==="takip"?B().follow:O.m==="bekle"?wait:B().guard}
+ for(let c of[...B().MN,...(EK._k?.C||[]).flatMap(k=>k.crew)])if(!c.car&&!c.dead&&!P.car&&c.task===B().follow){if(tgt)c.task=hunt;else if(O.m==="bekle")c.task=wait;else if(O.m==="arac")c.task=bin}
  // izinsiz giren: önce uyarı, çıkmazsa ateş
  if(O.iz&&G.length)for(let o of d.peds){if(o.dead||o.car||pal(o)||!inn(o.pos)){o.izT&&(o.izT=0);continue}if(!o.izT){let g=G.find(c=>!c.dead&&ut(c.pos,o.pos)<45);g&&o.k!=="cop"&&g.say("Dur! Burası özel mülk!")}o.izT=(o.izT||0)+dt}
  // ara sıra duvardan atlayanlar
