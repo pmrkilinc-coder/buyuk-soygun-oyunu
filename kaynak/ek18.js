@@ -21,10 +21,11 @@ const doors=dt=>{let S=B().S,P=d.player,own=B().X.own,q=Fl(),C=EK._k?.C||[];D.fo
   let was=o.v;o.v=w0(o.v+(op?1:-1)*dt*(i?2.6:1.1),0,1);if(was===0&&o.v>0||was===1&&o.v<1)r<40&&J0.door?.(c);solid(o,o.v<.35);let e=o.v*o.v*(3-2*o.v)*1.62;for(let g of o.g){g.rotation.y=g.base+g.sd*e*o.dir;g.visible=H2(q.x,q.z,S.x,S.z)<600}})};
 // --- konvoy avluya girer: yoldan kapıya, fıskiyenin çevresinden evin önüne ---
 EK.avlu=(F,n)=>{let S=B().S,W=B().WP,g=S.dr,P=F.slice(0,Math.max(1,F.length-3)).map(q=>[q[0],q[2]]),add=(x,z)=>P.push([x,z]);for(let k=g.L-6;k>2;k-=4)add(g.x+g.ux*k,g.z+g.uz*k);
- for(let[a,b]of[[0,-26],[.6,-20],[2.6,-15.5],[4.9,-12],[5.3,-8.5],[3.8,-4.6],[0,-3.6],[-3.8,-4.6],[-6.4,-7.4],[-9.5,-11.8],[-15,-13.2],[-21,-13.4],[-24.6,-16],[-24.6,-20.5],[-21,-23.3],[-14,-23.4],[-11,-23.4]]){let p=W(a,b);add(p.x,p.z)}
+ let o=W(0,0),ox=W(1,0),oz=W(0,1),m=(ox.x-o.x)*(oz.z-o.z)-(ox.z-o.z)*(oz.x-o.x)<0?-1:1;EK.avM=m;// araç +x yönünde giderken sol yanı eve bakıyorsa -1
+ for(let[a,b]of[[0,-26],[.6,-20],[2.6,-15.5],[4.9,-12],[5.6,-8.5],[4.6,-5.4],[2.4,-4.1],[0,-4],[-4.2,-4],[-7.2,-5.6],[-9.6,-9.4],[-10.6,-14],[-10.2,-18.5],[-10.6,-23]]){let p=W(a*m,b);add(p.x,p.z)}
  let R=[],off=0,dk=0;for(let i=1;i<P.length;i++){let a=P[i-1],b=P[i],l=H2(a[0],a[1],b[0],b[1]);if(l<.01)continue;for(let t=off;t<l;t+=1.5)R.push([a[0]+(b[0]-a[0])*t/l,0,a[1]+(b[1]-a[1])*t/l]),off=t+1.5-l}
  for(let t=0;t<4;t++){let Q=R.map(q=>q.slice());for(let i=1;i<R.length-1;i++)for(let m of[0,2])R[i][m]=(Q[i-1][m]+Q[i][m]*2+Q[i+1][m])/4}
- let k0=W(0,-3.6),bd=1e9;R.forEach((q,i)=>{q[1]=Mt(q[0],q[2],S.y+2);let e=H2(q[0],q[2],k0.x,k0.z);e<bd&&(bd=e,dk=i)});return R.slice(0,Math.min(R.length,dk+Math.round((n*6.9+14)/1.5)+1))};
+ let k0=W(0,-4),bd=1e9;R.forEach((q,i)=>{q[1]=Mt(q[0],q[2],S.y+2);let e=H2(q[0],q[2],k0.x,k0.z);e<bd&&(bd=e,dk=i)});return R.slice(0,Math.min(R.length,dk+Math.round((n*6.9+19)/1.5)+1))};
 // --- emirler ---
 const all=()=>[...B().GD,...B().MN,...(EK._k?.C||[]).flatMap(c=>c.crew),...(EK._t?.T||[])].filter(c=>!c.dead&&!c.gone);
 const pal=o=>o.k==="hero"||o.k==="npc"||o.k==="clerk";

@@ -14,7 +14,7 @@ const cut=(g,key,P)=>{let m=cache.get(g);m||cache.set(g,m=new Map());if(m.has(ke
   gi.push([i0,I.length-i0,q.materialIndex]);go.push([o0,O.length-o0,q.materialIndex])}
  let mk=(L,gr)=>{let r=new X0;N.forEach((n,j)=>{let f=new Float32Array(L.length*Z[j]),k=0;let aj=A[j],z=Z[j];for(let v of L)if(typeof v==="number"){f[k++]=aj.getX(v);z>1&&(f[k++]=aj.getY(v));z>2&&(f[k++]=aj.getZ(v));z>3&&(f[k++]=aj.getW(v))}else for(let c=0;c<z;c++)f[k++]=v[off[j]+c];r.setAttribute(n,new et(f,Z[j]))});g.groups.length&&gr.forEach(x=>r.addGroup(...x));r.userData={...g.userData};delete r.userData.own;r.computeBoundingSphere();return r};
  let r=I.length?[mk(I,gi),mk(O,go)]:null;m.set(key,r);return r};
-const two=m=>m;
+const two=m=>m;EK.cut=cut;
 // kapıyı hazırla: seat 0 sürücü, 1 ön yolcu, 2-3 arka
 const make=(c,s)=>{let p=c.seatPos(s),f=c.seatPos(0)[2],sg=s%2?-1:1,W=c.T.W/2,H=c.T.H,z1=s>1?f-.44:f+.74,z0=s>1?f-1.36:f-.42,y0=.27+(H>2.1?.3:0),xi=W-.4,P=[[sg,0,0,xi],[0,0,1,z0],[0,0,-1,-z1],[0,1,0,y0],[0,-1,0,-(H-.1)]],g=new ie,ps=[],key=`${s}|${W}`;
  inner??=st({color:1185560,roughness:.9,side:1});g.position.set(sg*(W-.03),0,z1);

@@ -21,7 +21,7 @@ const limGeo=()=>{let P=new ht,Gl=new ht,K=new ht,C=new ht,H=new ht,T=new ht,sec
   for(let z of[1.85,-1.75])K.add(new Rt(.47,.47,.03,24),new _0().makeRotationZ(Math.PI/2).setPosition(s*.99,.42,z),DK);C.box(s*.98,1.12,.72,s*1.16,1.24,.84)}
  K.box(.985,.36,-1.42,.999,1.0,-.32,[.03,.03,.035]);K.box(-.9,.2,-2.6,.9,.3,2.6,DK);
  return{P:P.geo(),Gl:Gl.geo(),K:K.geo(),C:C.geo(),Hd:H.geo(),Tl:T.geo(),wh:[[.93,.4,1.85],[-.93,.4,1.85],[.93,.4,-1.75],[-.93,.4,-1.75]],seat:[.38,.02,-.05],wheelAt:[0,.95,.6]}};
-Df.makam={n:"Saltanat Limuzin",L:5.95,W:2.02,H:1.72,r:.4,top:64,acc:15,grip:1.3,mass:4,hp:9999,price:0,sh:"lux",fort:1,geo:limGeo};
+Df.makam={n:"Saltanat Limuzin",L:5.95,W:2.02,H:1.72,r:.4,top:64,acc:15,grip:1.3,mass:4,hp:9999,price:0,sh:"lux",fort:1,geo:limGeo,sk:1.3};
 const jetGeo=(L,R,big)=>()=>{let P=new ht,Gl=new ht,K=new ht,G=new ht,H=new ht,T=new ht,cy=R+1.15,ci=(z,r,dy=0)=>[z,Array.from({length:17},(_,k)=>[Math.cos(k/16*6.2832)*r,cy+dy+Math.sin(k/16*6.2832)*r])],h=L/2;
  loft(P,[ci(h,.05,-.35*R),ci(h-.6,R*.38,-.28*R),ci(h-1.6,R*.72,-.14*R),ci(h-3,R*.96,-.02),ci(h-4.2,R),ci(-h*.45,R),ci(-h*.75,R*.72,R*.22),ci(-h,R*.16,R*.55)],W1);
  let wing=(x0,z0,c0,x1,z1,c1,y0,y1,t)=>{for(let s of[-1,1]){let a=[s*x0,y0+t,z0],b=[s*x0,y0+t,z0-c0],c=[s*x1,y1+t*.4,z1-c1],e=[s*x1,y1+t*.4,z1],f=q=>[q[0],q[1]-t*1.6,q[2]];D2(P,a,b,c,e,W1);D2(P,f(a),f(b),f(c),f(e),W1);D2(P,a,e,f(e),f(a),W1);D2(P,b,c,f(c),f(b),W1)}},sp=L*.46;
