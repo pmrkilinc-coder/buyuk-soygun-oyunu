@@ -9,7 +9,7 @@ const WOOD=[.17,.06,.02],GOLD=[.95,.68,.28],LED=[5,3.4,1.6],CY=[.9,3.6,5];
 const ext=q=>{let a=q.Gl.attributes.position,y=1e9,z0=1e9,z1=-1e9,x=0;for(let i=0;i<a.count;i++)y=Math.min(y,a.getY(i));for(let i=0;i<a.count;i++)if(a.getY(i)<y+.16){z0=Math.min(z0,a.getZ(i));z1=Math.max(z1,a.getZ(i));x=Math.max(x,Math.abs(a.getX(i)))}return{y,z0,z1,x}};
 const seat=(G,x,y,z,c,lux)=>{let w=lux?.3:.25,d=c.map(v=>v*.72);G.box(x-w,y+.24,z-.2,x+w,y+.47,z+.36,c,1,!0);G.box(x-w,y+.4,z-.4,x+w,y+1.04,z-.2,c);for(let s of[-1,1]){G.box(x+s*w-.045,y+.44,z-.2,x+s*w+.045,y+.54,z+.3,d);G.box(x+s*w-.045,y+.5,z-.36,x+s*w+.045,y+.98,z-.12,d)}
  G.box(x-.13,y+1.07,z-.39,x+.13,y+1.25,z-.25,c);G.box(x-w-.03,y+.1,z-.3,x+w+.03,y+.24,z+.3,[.05,.05,.05]);if(lux){for(let k=1;k<4;k++)G.box(x-w+.05,y+.47+k*.13,z-.199,x+w-.05,y+.478+k*.13,z-.188,d);for(let k=-1;k<2;k++)G.box(x+k*.14-.004,y+.47,z-.14,x+k*.14+.004,y+.478,z+.34,d);G.box(x-.05,y+1.14,z-.25,x+.05,y+1.19,z-.245,GOLD)}};
-const build=c=>{let T=c.T,q=c.q,e=ext(q),[D,S]=PAL[T.sh],lux=T.sh==="lux",G=new ht,R=new ht,se_=q.seat,y=se_[1],hw=Math.min(e.x-.06,T.W/2-.13),fl=Math.max(.24,y+.06),z1=e.z1-.1,z0=Math.max(e.z0+.12,T.sh==="truck"?se_[2]-.75:-9),B=e.y,dz=Math.min(z1-.2,Math.max(se_[2]+.5,z1-.55,(q.wheelAt?.[2]||0)+.12)),dy=Math.min(B-.01,y+1.02);
+EK._ic={seat};const build=c=>{let T=c.T,q=c.q,e=ext(q),[D,S]=PAL[T.sh],lux=T.sh==="lux",G=new ht,R=new ht,se_=q.seat,y=se_[1],hw=Math.min(e.x-.06,T.W/2-.13),fl=Math.max(.24,y+.06),z1=e.z1-.1,z0=Math.max(e.z0+.12,T.sh==="truck"?se_[2]-.75:-9),B=e.y,dz=Math.min(z1-.2,Math.max(se_[2]+.5,z1-.55,(q.wheelAt?.[2]||0)+.12)),dy=Math.min(B-.01,y+1.02);
  // taban, torpido, arka perde
  G.box(-hw,fl-.04,z0,hw,fl,z1,lux?[.16,.03,.04]:[.07,.07,.075]);G.box(-hw,fl,z1-.05,hw,B-.02,z1,D);G.box(-hw,dy-.24,dz+.06,hw,dy,z1,D);G.box(-hw,dy-.3,dz,hw,dy-.06,dz+.12,D.map(v=>v*1.25));G.box(-hw,dy-.19,dz-.006,hw,dy-.165,dz+.01,lux?GOLD:[.5,.5,.53]);
  if(lux)G.box(-hw,dy-.16,dz-.004,hw,dy-.08,dz+.01,WOOD);
@@ -43,6 +43,6 @@ EK.icK=c=>{try{let T=c.T,q=c.q;if(!PAL[T.sh]||!q||!q.P||!q.Gl||!q.seat||!c.pm)re
  }catch(e){err++<3&&console.error("ek30",e)}};
 // göz: oturanın başı, tavanın altında
 EK.goz=(c,s)=>{let p=c.seatPos(s),b=c.T.bike;if(c.T.sh==="cc")return c.local(p[0]*.95,.9,p[2]+.42);return c.local(p[0],b?p[1]+1.25:Math.min(p[1]+1.17,c.T.H-.24),p[2]+(b?.1:.08))};
-let t=0,nt=0;const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player)return;if((t-=dt)<0){t=.25;for(let c of d.cars)if(c.ics){let v=c===d.player.car||vt.position.distanceTo(c.pos)<(v1?26:42);for(let m of c.ics)m.visible=v}}
+let t=0,nt=0;const T0=EK.tick;EK.tick=dt=>{T0(dt);if(!d.on||!d.player)return;if((t-=dt)<0){t=.25;for(let c of d.cars)if(c.ics){let v=c===d.player.car||vt.position.distanceTo(c.pos)<(v1?26:c.icR||42);for(let m of c.ics)m.visible=v}}
  let P=d.player;if(!nt&&P.car&&P.car.T.sh==="lux"&&!EK.fp){nt=1;d.note(d.touch?"Aracın içini görmek için göz düğmesine dokun":"Aracın içini görmek için L")}};
 })();
